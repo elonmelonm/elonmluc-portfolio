@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { useNavigate, Navigate, useSearchParams } from 'react-router-dom';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from '../../components/ThemeToggle';
@@ -7,6 +7,8 @@ import ThemeToggle from '../../components/ThemeToggle';
 const AdminLogin = () => {
   const { signIn, session } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const idleLogout = searchParams.get('raison') === 'inactivite';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +43,12 @@ const AdminLogin = () => {
       >
         <h1 className="text-2xl font-black text-secondary dark:text-white mb-1">Admin</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">Connexion à l'espace de gestion</p>
+
+        {idleLogout && (
+          <p role="status" className="mb-5 px-3 py-2 rounded-lg text-sm bg-amber-500/10 text-amber-700 dark:text-amber-300">
+            Tu as été déconnecté après une période d'inactivité. Reconnecte-toi pour continuer.
+          </p>
+        )}
 
         <label className="block text-sm font-semibold text-gray-600 dark:text-gray-300 mb-1">Email</label>
         <input
