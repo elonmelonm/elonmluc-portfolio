@@ -6,9 +6,13 @@ import CertificationsPart from "./CertificationsPart";
 import { useExperiences } from "../hooks/useExperiences";
 import { useEducations } from "../hooks/useEducations";
 import { useCertifications } from "../hooks/useCertifications";
+import { useProfile } from "../hooks/useProfile";
+import { getLang } from "../lib/lang";
 
 export default function Experience() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const lang = getLang(i18n.language);
+    const { profile } = useProfile();
     const { experiences } = useExperiences();
     const { educations } = useEducations();
     const { certifications } = useCertifications();
@@ -28,10 +32,16 @@ export default function Experience() {
         }
     }, [tabs, toggleState]);
 
-    const languages = [
-        { name: t('journey.communication.french'), level: t('journey.communication.advanced') },
-        { name: t('journey.communication.english'), level: t('journey.communication.beginner') }
-    ];
+    // Langues définies dans l'admin (onglet Profil), sinon valeurs par défaut.
+    const languages = profile.languages
+        ? profile.languages.map((l) => ({
+            name: lang === 'fr' ? (l.name_fr || l.name_en) : (l.name_en || l.name_fr),
+            level: lang === 'fr' ? (l.level_fr || l.level_en) : (l.level_en || l.level_fr),
+        }))
+        : [
+            { name: t('journey.communication.french'), level: t('journey.communication.advanced') },
+            { name: t('journey.communication.english'), level: t('journey.communication.beginner') }
+        ];
 
     const title = t('journey.title').split('<0>').map((part, i) => {
         if (!part.includes('</0>')) return part;

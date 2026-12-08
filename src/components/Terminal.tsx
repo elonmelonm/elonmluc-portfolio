@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useProjects } from '../hooks/useProjects';
 import { useExperiences } from '../hooks/useExperiences';
 import { useCv } from '../hooks/useCv';
+import { useProfile } from '../hooks/useProfile';
 import { skills } from '../data/skills';
 import { getLang } from '../lib/lang';
 
@@ -14,9 +15,9 @@ const PROMPT = 'elonm@cotonou:~$';
 const PAGES: Record<string, string> = {
   '~': '/', home: '/', about: '/about', projects: '/projects', skills: '/skills', journey: '/journey', contact: '/contact',
 };
-const CONTACTS = [
+const getContacts = (whatsapp: { href: string; display: string }) => [
   { label: 'email', text: 'elonmlucakakpo@gmail.com', href: 'mailto:elonmlucakakpo@gmail.com' },
-  { label: 'whatsapp', text: '+229 57 11 38 10', href: 'https://wa.me/22957113810' },
+  { label: 'whatsapp', text: whatsapp.display, href: whatsapp.href },
   { label: 'linkedin', text: 'luc-elonm-akakpo', href: 'https://linkedin.com/in/luc-elonm-akakpo/' },
   { label: 'github', text: 'elonmelonm', href: 'https://github.com/elonmelonm' },
 ];
@@ -43,6 +44,7 @@ export default function Terminal() {
   const { experiences } = useExperiences();
   const cvFr = useCv('fr');
   const cvEn = useCv('en');
+  const { profile } = useProfile();
 
   const [open, setOpen] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
@@ -151,7 +153,7 @@ export default function Terminal() {
     contact: {
       desc: t('terminal.help.contact'),
       run: () => {
-        print(grid(CONTACTS.map((c) => [
+        print(grid(getContacts(profile.whatsapp).map((c) => [
           c.label,
           <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-indigo underline-offset-2 hover:underline">{c.text}</a>,
         ])));
