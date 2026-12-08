@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { useTranslation } from "react-i18next";
+import { useProfile } from "../hooks/useProfile";
 
 interface FormData {
   name: string;
@@ -9,8 +10,8 @@ interface FormData {
   message: string;
 }
 
-const channels = [
-  { name: "WhatsApp", link: "https://wa.me/22957113810", descKey: "contact.social.whatsapp.desc", detail: "+229 01 57 11 38 10" },
+const getChannels = (whatsapp: { href: string; display: string }) => [
+  { name: "WhatsApp", link: whatsapp.href, descKey: "contact.social.whatsapp.desc", detail: whatsapp.display },
   { name: "LinkedIn", link: "https://linkedin.com/in/luc-elonm-akakpo/", descKey: "contact.social.linkedin.desc" },
   { name: "GitHub", link: "https://github.com/elonmelonm", descKey: "contact.social.github.desc" },
   { name: "Email", link: "mailto:elonmlucakakpo@gmail.com", descKey: "contact.social.email.desc", detail: "elonmlucakakpo@gmail.com" },
@@ -18,6 +19,8 @@ const channels = [
 
 const Contact = () => {
   const { t } = useTranslation();
+  const { profile } = useProfile();
+  const channels = getChannels(profile.whatsapp);
   const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'loading' | 'success' | 'error' | null>(null);
 

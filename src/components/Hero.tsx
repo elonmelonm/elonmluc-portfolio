@@ -6,13 +6,14 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import portrait from '../assets/elonm-luc-akakpo.png';
 import { useExperiences } from '../hooks/useExperiences';
+import { useProfile } from '../hooks/useProfile';
 import { getLang } from '../lib/lang';
 import GlyphPortrait from './GlyphPortrait';
 
-const socials = [
+const getSocials = (whatsappHref: string) => [
   { Icon: Github, href: "https://github.com/elonmelonm", title: "GitHub" },
   { Icon: Linkedin, href: "https://linkedin.com/in/luc-elonm-akakpo/", title: "LinkedIn" },
-  { Icon: FaWhatsapp, href: "https://wa.me/22957113810", title: "WhatsApp" },
+  { Icon: FaWhatsapp, href: whatsappHref, title: "WhatsApp" },
   { Icon: Mail, href: "mailto:elonmlucakakpo@gmail.com", title: "Email" },
 ];
 
@@ -32,7 +33,13 @@ const Hero = () => {
   const lang = getLang(i18n.language);
   const time = useCotonouTime();
   const { experiences } = useExperiences();
-  const current = experiences[0];
+  const { profile } = useProfile();
+  const socials = getSocials(profile.whatsapp.href);
+  // « En ce moment » : texte défini dans l'admin (onglet Profil), sinon 1re expérience.
+  const first = experiences[0];
+  const customNow = lang === 'fr' ? (profile.nowFr ?? profile.nowEn) : (profile.nowEn ?? profile.nowFr);
+  const nowText = customNow
+    ?? (first ? `${lang === 'fr' ? first.title_fr : first.title_en}${first.company ? ` · ${first.company}` : ''}` : null);
 
   const item = {
     hidden: { opacity: 0, y: 12 },
@@ -91,11 +98,10 @@ const Hero = () => {
             </Link>
             <Link to="/contact" className="btn-ghost">{t('home.hero.lets_talk')}</Link>
           </motion.div>
-          {current && (
+          {nowText && (
             <motion.div variants={item} className="mt-11 max-w-[520px] rounded bg-indigo-soft px-[18px] py-3.5 text-[0.95rem]">
               <strong className="block font-mono text-[0.78rem] font-medium text-indigo">{t('home.hero.now')}</strong>
-              {lang === 'fr' ? current.title_fr : current.title_en}
-              {current.company && ` · ${current.company}`}
+              {nowText}
             </motion.div>
           )}
         </div>

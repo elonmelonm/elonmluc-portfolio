@@ -1,13 +1,15 @@
 import { FaWhatsapp } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
+import { useProfile } from '../hooks/useProfile';
 
 // Bouton flottant présent sur toutes les pages publiques.
 export default function WhatsAppButton() {
     const { t } = useTranslation();
+    const { profile } = useProfile();
 
     return (
         <a
-            href="https://wa.me/22957113810"
+            href={profile.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('ui.whatsapp')}

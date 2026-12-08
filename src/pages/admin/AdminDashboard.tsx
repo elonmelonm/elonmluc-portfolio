@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogOut, FolderGit2, Briefcase, GraduationCap, Award, BarChart3, FileText } from 'lucide-react';
+import { LogOut, FolderGit2, Briefcase, GraduationCap, Award, BarChart3, FileText, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from '../../components/ThemeToggle';
@@ -8,9 +8,10 @@ import ExperiencesManager from '../../components/admin/ExperiencesManager';
 import EducationsManager from '../../components/admin/EducationsManager';
 import CertificationsManager from '../../components/admin/CertificationsManager';
 import SettingsManager from '../../components/admin/SettingsManager';
+import ProfileManager from '../../components/admin/ProfileManager';
 import StatsView from '../../components/admin/StatsView';
 
-type Tab = 'projects' | 'experiences' | 'educations' | 'certifications' | 'cv' | 'stats';
+type Tab = 'projects' | 'experiences' | 'educations' | 'certifications' | 'cv' | 'profile' | 'stats';
 
 const tabs: { id: Tab; label: string; icon: typeof FolderGit2 }[] = [
   { id: 'projects', label: 'Projets', icon: FolderGit2 },
@@ -18,6 +19,7 @@ const tabs: { id: Tab; label: string; icon: typeof FolderGit2 }[] = [
   { id: 'educations', label: 'Éducation', icon: GraduationCap },
   { id: 'certifications', label: 'Certifications', icon: Award },
   { id: 'cv', label: 'CV', icon: FileText },
+  { id: 'profile', label: 'Profil', icon: UserRound },
   { id: 'stats', label: 'Statistiques', icon: BarChart3 },
 ];
 
@@ -73,6 +75,7 @@ export default function AdminDashboard() {
         {tab === 'educations' && <EducationsManager />}
         {tab === 'certifications' && <CertificationsManager />}
         {tab === 'cv' && <SettingsManager />}
+        {tab === 'profile' && <ProfileManager />}
         {tab === 'stats' && <StatsView />}
       </div>
     </div>

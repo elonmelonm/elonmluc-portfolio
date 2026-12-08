@@ -35,6 +35,6 @@ Un seul développeur qui conçoit l'interface (Figma) et livre à la fois le web
 
 ## Product Principles
 1. Le travail livré passe avant la présentation de soi.
-2. Chaque projet dit le rôle réel, la stack et ce qui a été livré.
+2. Chaque projet dit le rôle réel et ce qui a été livré. Pas de stack ni d'infrastructure par projet en production (sécurité) : les technologies s'affichent globalement (page Compétences).
 3. Le contact est toujours à un clic.
 4. FR et EN ont la même qualité.
