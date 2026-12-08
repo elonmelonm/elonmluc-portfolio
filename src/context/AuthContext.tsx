@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session, User, AuthError } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
+import { markActivity, clearActivity } from '../hooks/useIdleLogout';
 
 interface AuthContextType {
   session: Session | null;
@@ -31,10 +32,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
+    // Nouvelle session : le compteur d'inactivité repart de zéro.
+    if (!error) markActivity();
     return { error };
   };
 
   const signOut = async () => {
+    clearActivity();
     await supabase.auth.signOut();
   };
 

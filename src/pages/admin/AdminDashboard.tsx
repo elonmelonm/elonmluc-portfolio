@@ -10,6 +10,7 @@ import CertificationsManager from '../../components/admin/CertificationsManager'
 import SettingsManager from '../../components/admin/SettingsManager';
 import ProfileManager from '../../components/admin/ProfileManager';
 import StatsView from '../../components/admin/StatsView';
+import IdleLogoutGuard from '../../components/admin/IdleLogoutGuard';
 
 type Tab = 'projects' | 'experiences' | 'educations' | 'certifications' | 'cv' | 'profile' | 'stats';
 
@@ -35,6 +36,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-light-bg dark:bg-dark-bg">
+      <IdleLogoutGuard />
       <header className="border-b border-secondary/10 dark:border-white/10">
         <div className="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
           <div>
