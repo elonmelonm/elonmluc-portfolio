@@ -1,160 +1,160 @@
 export const skills = [
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+    icon: "/images/skills/html5.svg",
     title: 'HTML',
     descKey: 'skills.items.html5',
     level: 85,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+    icon: "/images/skills/css3.svg",
     title: 'CSS',
     descKey: 'skills.items.css3',
     level: 80,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    icon: "/images/skills/tailwindcss.svg",
     title: 'TailwindCSS',
     descKey: 'skills.items.tailwind',
     level: 75,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    icon: "/images/skills/javascript.svg",
     title: 'JavaScript',
     descKey: 'skills.items.js',
     level: 80,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+    icon: "/images/skills/typescript.svg",
     title: 'TypeScript',
     descKey: 'skills.items.ts',
     level: 60,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    icon: "/images/skills/react.svg",
     title: 'React.js',
     descKey: 'skills.items.react',
     level: 75,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    icon: "/images/skills/nextjs.svg",
     title: 'Next.js',
     descKey: 'skills.items.nextjs',
     level: 75,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/framer.svg",
+    icon: "/images/skills/framer.svg",
     title: 'Framer Motion',
     descKey: 'skills.items.framer',
     level: 50,
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg",
+    icon: "/images/skills/kotlin.svg",
     title: 'Kotlin',
     descKey: 'skills.items.kotlin',
     level: 65,
     category: "Mobile"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg",
+    icon: "/images/skills/jetpackcompose.svg",
     title: 'Jetpack Compose',
     descKey: 'skills.items.compose',
     level: 65,
     category: "Mobile"
   },
   {
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/webrtc.svg",
+    icon: "/images/skills/webrtc.svg",
     title: 'WebRTC',
     descKey: 'skills.items.webrtc',
     level: 65,
     category: "Mobile"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+    icon: "/images/skills/git.svg",
     title: 'Git',
     descKey: 'skills.items.git',
     level: 80,
     category: "Tools"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg",
+    icon: "/images/skills/php.svg",
     title: "PHP",
     descKey: "skills.items.php",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+    icon: "/images/skills/nodejs.svg",
     title: "Node.js",
     descKey: "skills.items.nodejs",
     level: 80,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+    icon: "/images/skills/express.svg",
     title: 'express.js',
     descKey: 'skills.items.express',
     level: 75,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+    icon: "/images/skills/fastapi.svg",
     title: "FastAPI",
     descKey: "skills.items.fastapi",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+    icon: "/images/skills/django.svg",
     title: "Django",
     descKey: "skills.items.django",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg",
+    icon: "/images/skills/laravel.svg",
     title: "Laravel",
     descKey: "skills.items.laravel",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+    icon: "/images/skills/mysql.svg",
     title: "MySQL",
     descKey: "skills.items.mysql",
     level: 80,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+    icon: "/images/skills/postgresql.svg",
     title: "PostgreSQL",
     descKey: "skills.items.postgresql",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+    icon: "/images/skills/mongodb.svg",
     title: "MongoDB",
     descKey: "skills.items.mongodb",
     level: 65,
     category: "Backend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+    icon: "/images/skills/docker.svg",
     title: "Docker",
     descKey: "skills.items.docker",
     level: 65,
     category: "Tools"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
+    icon: "/images/skills/figma.svg",
     title: "Figma",
     descKey: "skills.items.figma",
     level: 85,
