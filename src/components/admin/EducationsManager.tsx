@@ -4,6 +4,7 @@ import { useEducations } from '../../hooks/useEducations';
 import { createEducation, updateEducation, deleteEducation, reorderEducations, setVisibility } from '../../lib/content';
 import type { Education, EducationInput } from '../../lib/database.types';
 import { Field, inputClass } from './ui';
+import { errorMessage } from '../../lib/errors';
 
 const empty: EducationInput = {
   period: '',
@@ -72,8 +73,8 @@ export default function EducationsManager() {
       else await createEducation(form);
       setOpen(false);
       await refetch();
-    } catch (e: any) {
-      setFormError(e.message ?? 'Échec');
+    } catch (e) {
+      setFormError(errorMessage(e, 'Échec'));
     } finally {
       setSaving(false);
     }

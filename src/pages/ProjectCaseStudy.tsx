@@ -30,20 +30,21 @@ export default function ProjectCaseStudy() {
     (p as unknown as Record<string, string>)[`${key}_${lang}`] || (p as unknown as Record<string, string>)[`${key}_${lang === 'fr' ? 'en' : 'fr'}`] || '';
 
   const chapters = project ? CHAPTERS.filter((key) => pick(project, key)) : [];
+  const chapterKeys = chapters.join(',');
 
   // Chapitre actif dans le sommaire selon le défilement.
   useEffect(() => {
-    if (!chapters.length) return;
+    if (!chapterKeys) return;
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as ChapterKey)),
       { rootMargin: '-40% 0px -55% 0px' }
     );
-    chapters.forEach((key) => {
+    chapterKeys.split(',').forEach((key) => {
       const el = document.getElementById(key);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [chapters.join(',')]);
+  }, [chapterKeys]);
 
   if (loading) {
     return (

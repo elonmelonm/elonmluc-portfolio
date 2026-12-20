@@ -4,6 +4,7 @@ import { useExperiences } from '../../hooks/useExperiences';
 import { createExperience, updateExperience, deleteExperience, reorderExperiences, setVisibility } from '../../lib/content';
 import type { Experience, ExperienceInput } from '../../lib/database.types';
 import { Field, inputClass } from './ui';
+import { errorMessage } from '../../lib/errors';
 
 const empty: ExperienceInput = {
   period_en: '',
@@ -73,8 +74,8 @@ export default function ExperiencesManager() {
       else await createExperience(form);
       setOpen(false);
       await refetch();
-    } catch (e: any) {
-      setFormError(e.message ?? 'Échec');
+    } catch (e) {
+      setFormError(errorMessage(e, 'Échec'));
     } finally {
       setSaving(false);
     }

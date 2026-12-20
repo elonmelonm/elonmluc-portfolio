@@ -12,6 +12,7 @@ import {
 import type { Project, ProjectInput, Category } from '../../lib/database.types';
 import { Field, inputClass, TagInput } from './ui';
 import { slugify } from '../../lib/slug';
+import { errorMessage } from '../../lib/errors';
 
 const empty: ProjectInput = {
   title_en: '',
@@ -108,8 +109,8 @@ export default function ProjectsManager() {
         urls.push(await uploadProjectImage(file));
       }
       setForm((f) => ({ ...f, images: [...f.images, ...urls] }));
-    } catch (e: any) {
-      setFormError(e.message ?? 'Upload échoué');
+    } catch (e) {
+      setFormError(errorMessage(e, 'Upload échoué'));
     } finally {
       setUploading(false);
     }
@@ -131,8 +132,8 @@ export default function ProjectsManager() {
       else await createProject(payload);
       setOpen(false);
       await refetch();
-    } catch (e: any) {
-      setFormError(e.message ?? 'Enregistrement échoué');
+    } catch (e) {
+      setFormError(errorMessage(e, 'Enregistrement échoué'));
     } finally {
       setSaving(false);
     }

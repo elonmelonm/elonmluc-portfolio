@@ -10,6 +10,7 @@ import {
 } from '../../lib/content';
 import type { Certification, CertificationInput } from '../../lib/database.types';
 import { Field, inputClass } from './ui';
+import { errorMessage } from '../../lib/errors';
 
 const empty: CertificationInput = {
   title_en: '',
@@ -76,8 +77,8 @@ export default function CertificationsManager() {
       else await createCertification(form);
       setOpen(false);
       await refetch();
-    } catch (e: any) {
-      setFormError(e.message ?? 'Échec');
+    } catch (e) {
+      setFormError(errorMessage(e, 'Échec'));
     } finally {
       setSaving(false);
     }

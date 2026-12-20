@@ -12,6 +12,7 @@ import {
   type LanguageEntry,
 } from '../../lib/profile';
 import { Field, inputClass } from './ui';
+import { errorMessage } from '../../lib/errors';
 
 const emptyLang: LanguageEntry = { name_fr: '', name_en: '', level_fr: '', level_en: '' };
 
@@ -65,8 +66,8 @@ export default function ProfileManager() {
       ]);
       await refetch(true);
       setDone(true);
-    } catch (err: any) {
-      setError(err.message ?? "Échec de l'enregistrement");
+    } catch (err) {
+      setError(errorMessage(err, "Échec de l'enregistrement"));
     } finally {
       setSaving(false);
     }

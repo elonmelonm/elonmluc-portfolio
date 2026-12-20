@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Upload, FileText, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { useSetting } from '../../hooks/useSetting';
 import { uploadCv, setSetting } from '../../lib/content';
+import { errorMessage } from '../../lib/errors';
 
 function CvSlot({ lang, label }: { lang: 'fr' | 'en'; label: string }) {
   const { value: cvUrl, refetch } = useSetting(`cv_url_${lang}`);
@@ -24,8 +25,8 @@ function CvSlot({ lang, label }: { lang: 'fr' | 'en'; label: string }) {
       await setSetting(`cv_url_${lang}`, url);
       await refetch();
       setDone(true);
-    } catch (err: any) {
-      setError(err.message ?? "Échec de l'upload");
+    } catch (err) {
+      setError(errorMessage(err, "Échec de l'upload"));
     } finally {
       setUploading(false);
       e.target.value = '';
