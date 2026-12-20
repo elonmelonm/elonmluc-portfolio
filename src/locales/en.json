@@ -220,6 +220,7 @@
         "subtitle": "A deep dive into the technologies I use to build premium digital solutions.",
         "categories": {
             "frontend": "Frontend",
+            "mobile": "Mobile",
             "backend": "Backend",
             "tools": "Tools"
         },
@@ -261,6 +262,9 @@
             "react": "Component-based architecture and hooks",
             "nextjs": "Full-stack framework for React with server-side rendering and static site generation",
             "framer": "Production-ready animations",
+            "kotlin": "Native Android applications",
+            "compose": "Declarative Android interfaces with Google's modern toolkit",
+            "webrtc": "Real-time video and audio between two devices",
             "git": "Version control and collaboration",
             "php": "Server-side scripting language for building dynamic web applications.",
             "nodejs": "JavaScript runtime environment for building scalable server-side applications.",

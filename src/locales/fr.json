@@ -220,6 +220,7 @@
         "subtitle": "Une plongée dans les technologies que j'utilise pour créer des solutions numériques premium.",
         "categories": {
             "frontend": "Frontend",
+            "mobile": "Mobile",
             "backend": "Backend",
             "tools": "Outils"
         },
@@ -261,6 +262,9 @@
             "react": "Architecture basée sur les composants et hooks",
             "nextjs": "Framework full-stack pour React avec rendu côté serveur et génération de sites statiques",
             "framer": "Animations prêtes pour la production",
+            "kotlin": "Applications Android natives",
+            "compose": "Interfaces Android déclaratives avec la boîte à outils moderne de Google",
+            "webrtc": "Image et son en temps réel entre deux appareils",
             "git": "Contrôle de version et collaboration",
             "php": "Langage de script côté serveur pour créer des applications web dynamiques.",
             "nodejs": "Environnement d'exécution JavaScript pour créer des applications côté serveur évolutives.",

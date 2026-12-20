@@ -49,11 +49,32 @@ export const skills = [
     category: "Frontend"
   },
   {
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/framer.svg",
     title: 'Framer Motion',
     descKey: 'skills.items.framer',
     level: 50,
     category: "Frontend"
+  },
+  {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg",
+    title: 'Kotlin',
+    descKey: 'skills.items.kotlin',
+    level: 65,
+    category: "Mobile"
+  },
+  {
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg",
+    title: 'Jetpack Compose',
+    descKey: 'skills.items.compose',
+    level: 65,
+    category: "Mobile"
+  },
+  {
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/webrtc.svg",
+    title: 'WebRTC',
+    descKey: 'skills.items.webrtc',
+    level: 65,
+    category: "Mobile"
   },
   {
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",

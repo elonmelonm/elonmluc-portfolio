@@ -126,7 +126,7 @@ export default function Terminal() {
     skills: {
       desc: t('terminal.help.skills'),
       run: () => {
-        for (const category of ['Frontend', 'Backend', 'Tools']) {
+        for (const category of ['Frontend', 'Mobile', 'Backend', 'Tools']) {
           print(accent(t(`skills.categories.${category.toLowerCase()}`)));
           print(skills.filter((s) => s.category === category).map((s) => s.title).join(' · '), 'dim');
         }

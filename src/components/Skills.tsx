@@ -8,6 +8,7 @@ export default function Skills() {
 
     const categories = [
         { id: "Frontend", label: t('skills.categories.frontend') },
+        { id: "Mobile", label: t('skills.categories.mobile') },
         { id: "Backend", label: t('skills.categories.backend') },
         { id: "Tools", label: t('skills.categories.tools') }
     ];
