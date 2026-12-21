@@ -14,7 +14,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
     const { t } = useTranslation();
 
     return (
-        <div className="flex h-full items-start gap-4 rounded-lg border border-rule bg-surface p-[18px] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-indigo">
+        <div className="flex h-full items-start gap-4 rounded-lg border border-rule bg-surface p-[18px] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-brand">
             {/* Fond blanc fixe : certaines icônes (Next.js, Express) sont noires */}
             <span className="grid size-[52px] flex-none place-items-center rounded-[10px] border border-rule bg-white">
                 <img className="size-[30px]" src={skill.icon} alt="" aria-hidden="true" loading="lazy" />

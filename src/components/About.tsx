@@ -2,7 +2,7 @@ import { Download, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import portrait from '../assets/elonm-luc-akakpo.png';
+import portrait from '../assets/elonm-luc-akakpo.webp';
 import { useCv } from '../hooks/useCv';
 import { getLang } from '../lib/lang';
 
@@ -30,14 +30,14 @@ const About = () => {
   const funTitle = t('about.fun_cta.title').split('<0>').map((part, i) => {
     if (!part.includes('</0>')) return part;
     const [accent, rest] = part.split('</0>');
-    return <span key={i}><span className="text-indigo">{accent}</span>{rest}</span>;
+    return <span key={i}><span className="text-brand">{accent}</span>{rest}</span>;
   });
 
   return (
     <div className="py-[clamp(40px,7vw,96px)]">
       <section id="about">
         <div className="mb-[clamp(40px,6vw,80px)] grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
-          <h1 className="page-title">{t('about.title')}<span className="text-indigo">.</span></h1>
+          <h1 className="page-title">{t('about.title')}<span className="text-brand">.</span></h1>
           <div className="flex flex-wrap gap-3">
             <a href={cv} download={downloadName} target="_blank" rel="noopener noreferrer" className="btn-primary">
               <Download size={16} /> {t('about.buttons.download_cv')}
@@ -49,10 +49,10 @@ const About = () => {
 
         <div className="grid gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
           <motion.div {...reveal}>
-            <p className="mb-5 font-display text-[clamp(1.5rem,2.8vw,2.2rem)] leading-[1.2] tracking-[-0.02em]">
+            <p className="mb-5 text-[clamp(1.4rem,2.5vw,2.1rem)] font-semibold leading-[1.25]">
               <Trans i18nKey="about.p1">
-                <b className="font-semibold text-indigo">{t('about.role')}</b>
-                <b className="font-semibold text-indigo">3 years of experience</b>
+                <b className="font-semibold text-brand">{t('about.role')}</b>
+                <b className="font-semibold text-brand">3 years of experience</b>
               </Trans>
             </p>
             <p className="lede">{t('about.p2')}</p>

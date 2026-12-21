@@ -26,9 +26,9 @@ export default function ExperienceCard({ experience, index, current = false }: E
         >
             <span
                 aria-hidden="true"
-                className={`absolute left-[7px] top-[26px] size-3.5 -translate-x-1/2 rounded-full border-[3px] border-indigo md:left-1/2 ${current ? 'bg-indigo ring-[5px] ring-indigo-soft' : 'bg-paper'}`}
+                className={`absolute left-[7px] top-[26px] size-3.5 -translate-x-1/2 rounded-full border-[3px] md:left-1/2 ${current ? 'border-live bg-live ring-[5px] ring-live/20' : 'border-ink bg-paper'}`}
             />
-            <span className={`label pt-1 ${current ? 'text-live' : ''} ${flipped ? 'md:order-2' : 'md:text-right'}`}>
+            <span className={`label pt-1 ${current ? 'font-semibold !text-live' : ''} ${flipped ? 'md:order-2' : 'md:text-right'}`}>
                 {experience.period}
             </span>
             <div className={`rounded-lg border border-rule bg-surface px-[18px] py-4 ${flipped ? 'md:order-1' : ''}`}>

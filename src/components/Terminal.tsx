@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../context/ThemeContext';
 import { useProjects } from '../hooks/useProjects';
 import { useExperiences } from '../hooks/useExperiences';
 import { useCv } from '../hooks/useCv';
@@ -27,7 +26,7 @@ const toneClass: Record<NonNullable<Line['tone']>, string> = {
   cmd: 'text-ink',
   dim: 'text-muted',
   ok: 'text-live',
-  warn: 'text-amber-600 dark:text-amber-300',
+  warn: 'text-amber-300',
   gap: 'h-2.5',
 };
 
@@ -39,7 +38,6 @@ export default function Terminal() {
   const { t, i18n } = useTranslation();
   const lang = getLang(i18n.language);
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
   const { projects } = useProjects();
   const { experiences } = useExperiences();
   const cvFr = useCv('fr');
@@ -82,7 +80,7 @@ export default function Terminal() {
     close();
   };
 
-  const accent = (text: string) => <span className="text-indigo">{text}</span>;
+  const accent = (text: string) => <span className="text-brand">{text}</span>;
   const grid = (rows: [ReactNode, ReactNode][]) => (
     <span className="grid grid-cols-[max-content_1fr] gap-x-[18px] gap-y-0.5">
       {rows.map(([a, b], i) => <span key={i} className="contents"><span className="text-live">{a}</span><span>{b}</span></span>)}
@@ -155,7 +153,7 @@ export default function Terminal() {
       run: () => {
         print(grid(getContacts(profile.whatsapp).map((c) => [
           c.label,
-          <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-indigo underline-offset-2 hover:underline">{c.text}</a>,
+          <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-brand underline-offset-2 hover:underline">{c.text}</a>,
         ])));
       },
     },
@@ -166,13 +164,6 @@ export default function Terminal() {
         if (!path) return print(t('terminal.no_page', { name: target }), 'warn');
         print(`→ ${path}`, 'ok');
         go(path);
-      },
-    },
-    theme: {
-      desc: t('terminal.help.theme'),
-      run: () => {
-        toggleTheme();
-        print(t('terminal.theme_set', { theme: theme === 'light' ? t('terminal.dark') : t('terminal.light') }), 'ok');
       },
     },
     lang: {
@@ -193,7 +184,7 @@ export default function Terminal() {
         const rest = args.join(' ').toLowerCase();
         if (rest === 'hire me' || rest === 'hire elonm') {
           print(t('terminal.sudo_password'), 'dim');
-          print(<>{t('terminal.sudo_granted')} <a href="mailto:elonmlucakakpo@gmail.com" className="text-indigo hover:underline">elonmlucakakpo@gmail.com</a></>, 'ok');
+          print(<>{t('terminal.sudo_granted')} <a href="mailto:elonmlucakakpo@gmail.com" className="text-brand hover:underline">elonmlucakakpo@gmail.com</a></>, 'ok');
         } else {
           print(<>{t('terminal.sudo_try')} {accent('sudo hire me')}</>, 'dim');
         }
@@ -288,7 +279,7 @@ export default function Terminal() {
         aria-label={t('terminal.title')}
         aria-hidden={!open}
         ref={sectionRef}
-        className={`site fixed inset-x-0 top-0 z-[71] flex h-[min(62vh,560px)] flex-col border-b border-indigo bg-paper/95 font-mono text-[0.92rem] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-md transition-transform duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${open ? 'translate-y-0' : '-translate-y-[102%]'}`}
+        className={`site nuit fixed inset-x-0 top-0 z-[71] flex h-[min(62vh,560px)] flex-col border-b border-brand bg-paper/95 !font-mono text-[0.92rem] backdrop-blur-md transition-transform duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${open ? 'translate-y-0 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]' : '-translate-y-[102%]'}`}
       >
         <div className={`flex items-center justify-between gap-3 border-b border-rule py-2.5 text-[0.78rem] text-muted ${gutter}`}>
           <span>elonm@cotonou — zsh</span>
@@ -309,7 +300,7 @@ export default function Terminal() {
               key={s}
               type="button"
               onClick={() => { run(s); inputRef.current?.focus(); }}
-              className="rounded-full border border-rule bg-surface px-2.5 py-0.5 text-xs text-muted hover:border-indigo hover:text-ink focus-ring"
+              className="rounded-full border border-rule bg-surface px-2.5 py-0.5 text-xs text-muted hover:border-brand hover:text-ink focus-ring"
             >
               {s}
             </button>
@@ -330,7 +321,7 @@ export default function Terminal() {
             spellCheck={false}
             autoCapitalize="off"
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent text-ink caret-indigo outline-none"
+            className="min-w-0 flex-1 bg-transparent text-ink caret-brand outline-none"
           />
         </form>
       </section>

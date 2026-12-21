@@ -49,8 +49,8 @@ export default function ProjectCaseStudy() {
   if (loading) {
     return (
       <div className="py-[clamp(40px,7vw,96px)] space-y-6">
-        <div className="h-16 w-2/3 rounded bg-indigo-soft animate-pulse" />
-        <div className="aspect-[16/8] rounded-md bg-indigo-soft animate-pulse" />
+        <div className="h-16 w-2/3 rounded bg-brand-soft animate-pulse" />
+        <div className="aspect-[16/8] rounded-md bg-brand-soft animate-pulse" />
       </div>
     );
   }
@@ -114,12 +114,12 @@ export default function ProjectCaseStudy() {
           {(project.live_link || project.github_link) && (
             <div className="flex flex-wrap justify-end gap-5 border-b border-rule py-3">
               {project.live_link && (
-                <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-indigo rounded focus-ring">
+                <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand rounded focus-ring">
                   {t('case.visit')} <ArrowUpRight size={16} />
                 </a>
               )}
               {project.github_link && (
-                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo rounded focus-ring">
+                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand rounded focus-ring">
                   <Github size={16} /> {t('projects.ui.code')}
                 </a>
               )}
@@ -139,7 +139,7 @@ export default function ProjectCaseStudy() {
                 href={`#${key}`}
                 className={`flex gap-2.5 py-1 text-[0.92rem] rounded focus-ring ${active === key ? 'text-ink' : 'text-muted'}`}
               >
-                <span className={`label min-w-5 ${active === key ? 'text-indigo' : ''}`}>{CHAPTERS.indexOf(key) + 1}</span>
+                <span className={`label min-w-5 ${active === key ? 'text-brand' : ''}`}>{CHAPTERS.indexOf(key) + 1}</span>
                 {t(`case.${key}`)}
               </a>
             ))}
@@ -151,10 +151,10 @@ export default function ProjectCaseStudy() {
                 id={key}
                 className={`scroll-mt-24 pb-[clamp(48px,7vw,88px)] ${i > 0 ? 'border-t border-rule pt-[clamp(32px,4vw,48px)]' : ''}`}
               >
-                <span className="label text-indigo">{CHAPTERS.indexOf(key) + 1} · {t(`case.${key}`)}</span>
+                <span className="label text-brand">{CHAPTERS.indexOf(key) + 1} · {t(`case.${key}`)}</span>
                 <div className="mt-4 space-y-3.5">
                   {paragraphs(pick(project, key)).map((para, j) => (
-                    <p key={j} className={j === 0 ? 'max-w-[62ch] font-display text-[clamp(1.3rem,2.2vw,1.7rem)] leading-snug text-ink' : 'max-w-[62ch] text-muted'}>
+                    <p key={j} className={j === 0 ? 'max-w-[52ch] text-[clamp(1.2rem,1.8vw,1.5rem)] font-semibold leading-snug text-ink' : 'max-w-[62ch] text-muted'}>
                       {para}
                     </p>
                   ))}
@@ -169,24 +169,15 @@ export default function ProjectCaseStudy() {
         </p>
       )}
 
-      {project.technologies.length > 0 && (
-        <section className="mb-[clamp(56px,8vw,96px)]">
-          <div className="sec-head"><h2 className="sec-title">{t('case.stack')}</h2></div>
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => <span key={tech} className="tag">{tech}</span>)}
-          </div>
-        </section>
-      )}
-
       {next?.slug && (
         <Link to={`/projects/${next.slug}`} className="group grid grid-cols-[1fr_auto] items-end gap-4 border-t border-ink pt-7 rounded-sm focus-ring">
           <span>
             <span className="label">{t('case.next')}</span>
-            <span className="mt-1 block font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-none tracking-[-0.03em] transition-colors group-hover:text-indigo">
+            <span className="mt-1 block font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-[1.08] transition-colors group-hover:text-brand">
               {lang === 'fr' ? next.title_fr : next.title_en}
             </span>
           </span>
-          <ArrowRight size={40} className="text-indigo transition-transform group-hover:translate-x-1" />
+          <ArrowRight size={40} className="text-brand transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </article>

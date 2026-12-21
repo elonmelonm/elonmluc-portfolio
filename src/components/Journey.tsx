@@ -46,13 +46,13 @@ export default function Experience() {
     const title = t('journey.title').split('<0>').map((part, i) => {
         if (!part.includes('</0>')) return part;
         const [accent, rest] = part.split('</0>');
-        return <span key={i}><span className="text-indigo">{accent}</span>{rest}</span>;
+        return <span key={i}><span className="text-brand">{accent}</span>{rest}</span>;
     });
 
     return (
         <section id="journey" className="py-[clamp(40px,7vw,96px)]">
             <div className="mb-[clamp(40px,6vw,80px)] grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
-                <h1 className="page-title">{title}<span className="text-indigo">.</span></h1>
+                <h1 className="page-title">{title}<span className="text-brand">.</span></h1>
                 <p className="lede">{t('journey.subtitle')}</p>
             </div>
 

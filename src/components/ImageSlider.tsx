@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import GlyphReveal from './GlyphReveal';
 
 interface ImageSliderProps {
   images: string[];
@@ -11,7 +10,6 @@ interface ImageSliderProps {
 
 /**
  * Carrousel d'images en scroll-snap : glissement natif au doigt, flèches, points et clavier.
- * Chaque image arrive en caractères puis se résout (GlyphReveal).
  */
 export default function ImageSlider({ images, title, className = '' }: ImageSliderProps) {
   const { t } = useTranslation();
@@ -44,7 +42,7 @@ export default function ImageSlider({ images, title, className = '' }: ImageSlid
   if (!count) return null;
 
   const arrowClass =
-    'grid size-10 place-items-center rounded-full border border-rule bg-paper/80 text-ink backdrop-blur transition-colors hover:border-indigo hover:text-indigo focus-ring disabled:opacity-0';
+    'grid size-10 place-items-center rounded border border-rule bg-paper/80 text-ink backdrop-blur transition-colors hover:border-brand hover:text-brand focus-ring disabled:opacity-0';
 
   return (
     <section
@@ -72,7 +70,6 @@ export default function ImageSlider({ images, title, className = '' }: ImageSlid
               loading={i === 0 ? 'eager' : 'lazy'}
               className="absolute inset-0 h-full w-full object-contain"
             />
-            <GlyphReveal src={src} fit="contain" />
           </div>
         ))}
       </div>
@@ -97,7 +94,7 @@ export default function ImageSlider({ images, title, className = '' }: ImageSlid
                   onClick={() => goTo(i)}
                   aria-label={`${t('case.image')} ${i + 1}`}
                   aria-current={i === index}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-ring ${i === index ? 'w-8 bg-indigo' : 'w-3 bg-rule hover:bg-muted'}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 focus-ring ${i === index ? 'w-8 bg-brand' : 'w-3 bg-rule hover:bg-muted'}`}
                 />
               ))}
             </div>

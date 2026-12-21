@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -9,11 +10,12 @@ import SkillsPage from './pages/SkillsPage';
 import JourneyPage from './pages/JourneyPage';
 import ContactPage from './pages/ContactPage';
 import ProjectCaseStudy from './pages/ProjectCaseStudy';
-import AdminLogin from './pages/admin/AdminLogin';
-import AdminDashboard from './pages/admin/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
-import ScrollUp from './components/ScrollUp';
 import ScrollToTop from './components/ScrollToTop';
+
+// L'admin est chargé à part : les visiteurs ne le téléchargent pas.
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 
 function App() {
   return (
@@ -21,6 +23,7 @@ function App() {
       <AuthProvider>
         <Router>
           <ScrollToTop />
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Layout />}>
               <Route index element={<Home />} />
@@ -41,7 +44,7 @@ function App() {
               }
             />
           </Routes>
-          <ScrollUp />
+          </Suspense>
         </Router>
       </AuthProvider>
     </ThemeProvider>

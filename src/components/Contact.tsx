@@ -48,12 +48,12 @@ const Contact = () => {
       );
   };
 
-  const fieldClass = "w-full rounded border border-rule bg-paper px-3.5 py-3 text-ink placeholder:text-muted/70 focus:border-indigo focus:outline-none focus:ring-[3px] focus:ring-indigo-soft";
+  const fieldClass = "w-full rounded border border-rule bg-paper px-3.5 py-3 text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-[3px] focus:ring-brand-soft";
 
   return (
     <section id="contact" className="py-[clamp(40px,7vw,96px)]">
       <div className="mb-[clamp(40px,6vw,80px)] grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
-        <h1 className="page-title">{t('contact.title')}<span className="text-indigo">.</span></h1>
+        <h1 className="page-title">{t('contact.title')}<span className="text-brand">.</span></h1>
         <p className="lede">{t('contact.subtitle')}</p>
       </div>
 
@@ -68,8 +68,8 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-rule py-[18px] focus-ring"
                 >
-                  <span className="font-display text-[1.35rem] font-semibold transition-colors group-hover:text-indigo">{channel.name}</span>
-                  <ArrowUpRight size={18} className="row-span-2 self-center text-indigo" aria-hidden="true" />
+                  <span className="font-display text-[1.35rem] font-semibold transition-colors group-hover:text-brand">{channel.name}</span>
+                  <ArrowUpRight size={18} className="row-span-2 self-center text-brand" aria-hidden="true" />
                   <span className="text-muted">
                     {t(channel.descKey)}{channel.detail && ` · ${channel.detail}`}
                   </span>

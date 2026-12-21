@@ -12,7 +12,7 @@ export default function ExperiencePart() {
         return (
             <div className="flex flex-col gap-6 max-w-xl mx-auto">
                 {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-32 rounded-xl bg-indigo-soft animate-pulse" />
+                    <div key={i} className="h-32 rounded-xl bg-brand-soft animate-pulse" />
                 ))}
             </div>
         );
