@@ -8,9 +8,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Space Grotesk"', 'sans-serif'],
-        // Site public (refonte indigo)
-        display: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        // Site public
+        display: ['Anton', 'Impact', 'sans-serif'],
+        body: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
@@ -26,10 +26,9 @@ export default {
         ink: token('ink'),
         muted: token('muted'),
         rule: token('rule'),
-        indigo: token('indigo'),
-        'indigo-soft': token('indigo-soft'),
+        brand: token('brand'),
+        'brand-soft': token('brand-soft'),
         live: token('live'),
-        whatsapp: '#1FA855',
       },
     },
   },

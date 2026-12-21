@@ -3,39 +3,41 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --paper: 237 238 242;
-    --surface: 247 247 250;
-    --ink: 20 22 43;
-    --muted: 86 90 115;
-    --rule: 201 203 216;
-    --indigo: 42 53 144;
-    --indigo-soft: 220 223 243;
-    --live: 26 127 82;
-  }
-
-  .dark {
-    --paper: 11 12 20;
-    --surface: 20 22 42;
-    --ink: 233 230 220;
-    --muted: 142 144 168;
-    --rule: 38 41 66;
-    --indigo: 155 166 255;
-    --indigo-soft: 29 35 80;
-    --live: 75 208 143;
-    color-scheme: dark;
-  }
-
   body {
     @apply bg-light-bg text-secondary dark:bg-dark-bg transition-colors duration-300;
   }
 
+  /* Site public : noir et blanc, rouge pour l'action et l'état actif, bleu pour le poste actuel.
+     « nuit » retourne les couleurs (pied de page, terminal). L'admin garde son thème clair / sombre. */
   .site {
+    --paper: 251 251 250;
+    --surface: 243 243 241;
+    --ink: 11 11 12;
+    --muted: 85 86 92;
+    --rule: 205 205 203;
+    --brand: 192 17 25;
+    --brand-soft: 247 226 226;
+    --live: 4 96 188;
+    color-scheme: light;
+    font-synthesis: none;
     @apply bg-paper text-ink font-body antialiased;
   }
 
+  .site.nuit {
+    --paper: 11 11 12;
+    --surface: 27 27 30;
+    --ink: 251 251 250;
+    --muted: 176 177 183;
+    --rule: 62 62 67;
+    --brand: 240 69 76;
+    --brand-soft: 62 20 23;
+    --live: 122 184 255;
+    color-scheme: dark;
+  }
+
   .site ::selection {
-    @apply bg-indigo text-paper;
+    background: #c01119;
+    color: #fbfbfa;
   }
 
   .site h1,
@@ -48,11 +50,11 @@
 @layer components {
   /* Anneau de focus clavier commun au site public */
   .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .page-title {
-    @apply font-display font-extrabold text-[clamp(2.8rem,8vw,6rem)] leading-[.95] tracking-[-0.04em];
+    @apply font-display text-[clamp(2.9rem,7.2vw,6.5rem)] leading-[1.06];
   }
 
   .lede {
@@ -60,39 +62,39 @@
   }
 
   .sec-head {
-    @apply flex flex-wrap items-baseline justify-between gap-4 border-t border-ink pt-[18px] mb-6 md:mb-11;
+    @apply flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-ink pt-5 mb-6 md:mb-11;
   }
 
   .sec-title {
-    @apply font-display font-semibold text-[clamp(1.7rem,3.4vw,2.6rem)] tracking-[-0.03em];
+    @apply font-display text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.1];
   }
 
   .label {
-    @apply font-mono text-[0.8rem] tracking-[0.03em] text-muted tabular-nums;
+    @apply text-[0.92rem] text-muted tabular-nums;
   }
 
   .btn {
-    @apply inline-flex items-center gap-2.5 rounded-full px-[22px] py-[13px] text-[0.95rem] font-medium transition-transform duration-200 hover:-translate-y-0.5 focus-ring;
+    @apply inline-flex items-center gap-2.5 rounded px-5 min-h-12 font-semibold transition-transform duration-200 hover:-translate-y-0.5 focus-ring;
   }
 
   .btn-primary {
-    @apply btn bg-indigo text-paper;
+    @apply btn bg-[#c01119] text-[#fbfbfa] hover:bg-[#a00c14];
   }
 
   .btn-ghost {
-    @apply btn text-ink ring-1 ring-inset ring-rule;
+    @apply btn text-ink ring-2 ring-inset ring-ink;
   }
 
   .link-arrow {
-    @apply font-medium text-indigo border-b border-indigo pb-0.5 focus-ring;
+    @apply font-semibold text-ink border-b-2 border-brand pb-0.5 focus-ring;
   }
 
   .tag {
-    @apply font-mono text-xs px-2.5 py-1 rounded-full bg-indigo-soft text-indigo;
+    @apply text-sm font-semibold px-3 py-1.5 rounded bg-surface text-ink;
   }
 
   .chip-btn {
-    @apply rounded-full border border-rule px-4 py-[7px] text-sm font-medium text-muted transition-colors focus-ring aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink;
+    @apply min-h-11 rounded border-2 border-rule px-4 font-semibold text-ink transition-colors focus-ring hover:border-ink aria-pressed:bg-[#c01119] aria-pressed:text-[#fbfbfa] aria-pressed:border-[#c01119];
   }
 }
 
@@ -105,4 +107,10 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
+
+/* Anton n'a qu'une graisse et se lit mieux sans resserrement */
+.site .font-display {
+  font-weight: 400;
+  letter-spacing: 0;
 }
