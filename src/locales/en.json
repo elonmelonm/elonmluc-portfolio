@@ -28,54 +28,6 @@
             "discover": "Discover",
             "location": "Cotonou, Benin",
             "now": "Currently"
-        },
-        "services": {
-            "title": "What I Do?",
-            "subtitle": "Harnessing the power of the latest technologies to build software that scales and converts.",
-            "see_all": "See All Skills",
-            "web_dev": "Web Development",
-            "web_dev_desc": "High-performance, modern websites.",
-            "mobile_dev": "Mobile Apps",
-            "mobile_dev_desc": "Cross-platform React Native apps.",
-            "uiux": "UI/UX Design",
-            "uiux_desc": "Clean & intuitive user interfaces."
-        },
-        "featured": {
-            "title": "Featured Work",
-            "subtitle": "A selection of my recent projects where creativity meets functionality.",
-            "view_all": "View All Projects",
-            "details": "Details",
-            "projects": {
-                "devlab": {
-                    "title": "DEVLAB 2025",
-                    "desc": "Hackathon 2025: developing an open source solution for mass payment of retirement pensions by integrating Mojaloop APIs."
-                },
-                "hackathon": {
-                    "title": "Hackathon IA 2025",
-                    "desc": "IA solutions for land data management."
-                },
-                "tototte": {
-                    "title": "The French Tototte",
-                    "desc": "Modern e-commerce landing page."
-                }
-            }
-        },
-        "cta": {
-            "title": "Tell me about your next project",
-            "subtitle": "Let's unite your vision with my expertise to create something truly exceptional. High-performance, secure, and uniquely designed.",
-            "hire_me": "Let's Talk",
-            "learn_more": "Learn More"
-        },
-        "portrait": {
-            "label": "Portrait of Elonm Luc Akakpo drawn with code characters",
-            "code": "Code",
-            "photo": "Photo",
-            "show_photo": "Show the real photo",
-            "mode": "Mode",
-            "density": "density",
-            "code_chars": "code",
-            "hint": "Hover the portrait to peek at the photo",
-            "hint_photo": "Hover the photo to peek at the code"
         }
     },
     "about": {
@@ -86,7 +38,7 @@
             "projects": "Projects",
             "learning": "Learning",
             "years_val": "3+ Years",
-            "projects_val": "7+ Completed",
+            "projects_val": "20+ Completed",
             "learning_val": "Continuous"
         },
         "p1": "I am a <0>Full Stack Developer</0> with over <1>3 years of experience</1> in building high-quality digital products.",
@@ -475,7 +427,6 @@
             "cv": "download my CV (--fr for French)",
             "contact": "get in touch",
             "cd": "go to a page (cd about, cd contact…)",
-            "theme": "toggle light / dark",
             "lang": "switch language (lang en | lang fr)",
             "clear": "clear the screen",
             "exit": "close the terminal"
@@ -487,13 +438,103 @@
         "project_not_found": "project not found: {{name}}",
         "no_page": "cd: no page \"{{name}}\"",
         "cv_download": "downloading the CV…",
-        "theme_set": "theme: {{theme}}",
-        "dark": "dark",
-        "light": "light",
         "not_found": "command not found: {{name}} — type",
         "rm": "rm: not allowed, this portfolio is in production.",
         "sudo_password": "[sudo] password for recruiter: ********",
         "sudo_granted": "access granted ✓ — write to me:",
         "sudo_try": "try:"
+    },
+    "site": {
+        "nav": {
+            "label": "Main",
+            "projects": "Projects",
+            "journey": "Journey",
+            "contact": "Contact",
+            "about": "About",
+            "skills": "Skills",
+            "lang": "Passer en français"
+        },
+        "hero": {
+            "portrait": "Portrait of Elonm Luc Akakpo, facing the camera, in a grey suit and red tie. His first name in giant letters is behind him, and the outline of the letters passes in front.",
+            "role": "Full stack web and mobile developer, based in Cotonou.",
+            "projects": "See my projects",
+            "contact": "Contact me"
+        },
+        "about": {
+            "label": "About",
+            "phrase": "I turn ideas into apps that people actually use. From the first screen to the server, I design, build and ship.",
+            "years": "3+ years",
+            "years_text": "of development experience",
+            "count": "{{count}} projects",
+            "count_text": "web and mobile in my portfolio",
+            "city": "Cotonou",
+            "city_text": "Developer at Inawo Solutions and part-time CTO at GHINEL",
+            "more": "More about me"
+        },
+        "projects": {
+            "title": "Featured projects",
+            "choose": "Choose a project",
+            "site": "Visit the site",
+            "code": "See the code",
+            "case": "Case study",
+            "all": "See all my projects",
+            "screen": "{{name}} home page"
+        },
+        "method": {
+            "title": "From idea to launch",
+            "s1": "Understand",
+            "t1": "Your goals, your constraints and what your users need.",
+            "s2": "Prepare",
+            "t2": "The architecture, the features and the right tools for the project.",
+            "s3": "Build",
+            "t3": "Clean code, with regular check-ins to follow progress.",
+            "s4": "Launch",
+            "t4": "Testing, optimization and going live."
+        },
+        "journey": {
+            "title": "Journey",
+            "current": "Current role",
+            "more": "Education and details"
+        },
+        "skills": {
+            "title": "Technology is only a tool",
+            "text": "AI already writes code, and fast. The difference is made elsewhere: in how you frame the problem, think through the architecture and guide the machine. That is where I work.",
+            "s1": "Frame",
+            "t1": "Turn a vague idea into a clear need, broken into steps.",
+            "s2": "Architect",
+            "t2": "Choose a structure that holds as the product grows.",
+            "s3": "Guide the AI",
+            "t3": "Give the right context and precise instructions, then course-correct.",
+            "s4": "Check",
+            "t4": "Review, test and secure before every release.",
+            "tools": "Tools I use depending on the project",
+            "more": "All my skills",
+            "react": "React and React Native"
+        },
+        "contact": {
+            "title": "Got a project in mind?",
+            "email": "Email",
+            "cv": "My resume",
+            "cv_text": "Download the PDF",
+            "bubble": "Tell me about your idea, even if it isn't all clear yet.",
+            "talk": "Let's talk",
+            "torn": "Elonm Luc Akakpo bursting out of a torn sheet of paper",
+            "form": "Use the contact form"
+        },
+        "list": {
+            "title": "All my projects",
+            "intro": "Live products, hackathons and challenges to keep improving.",
+            "filter": "Filter projects",
+            "tout": "All",
+            "web": "Web products",
+            "mobile": "Mobile apps",
+            "hackathon": "Hackathons",
+            "defi": "Challenges",
+            "products": "Live products",
+            "hacks": "Hackathons",
+            "challenges": "Challenges and web pages",
+            "loading": "Loading projects…",
+            "home": "Back to home"
+        }
     }
 }
