@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocation, useNavigationType, useOutlet } from 'react-router-dom';
 import Footer from './Footer';
@@ -97,7 +97,7 @@ const Layout = () => {
                 <div className="site min-h-screen">
                     <div className="mx-auto max-w-[1440px] px-5 md:px-[5vw] xl:px-[72px]">
                         <Header />
-                        <main>{contenu}</main>
+                        <main className="min-h-[80vh]"><Suspense fallback={null}>{contenu}</Suspense></main>
                     </div>
                 </div>
             )}

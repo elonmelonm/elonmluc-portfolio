@@ -1,8 +1,8 @@
 import { Download, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import portrait from '../assets/elonm-luc-akakpo.webp';
+import Apparait from './Apparait';
 import { useCv } from '../hooks/useCv';
 import { getLang } from '../lib/lang';
 
@@ -19,13 +19,6 @@ const About = () => {
   ];
 
   const services = ['web_dev', 'mobile_dev', 'uiux', 'cyber'];
-
-  const reveal = {
-    initial: { opacity: 0, y: 12 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-  };
 
   const funTitle = t('about.fun_cta.title').split('<0>').map((part, i) => {
     if (!part.includes('</0>')) return part;
@@ -48,7 +41,7 @@ const About = () => {
         </div>
 
         <div className="grid gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
-          <motion.div {...reveal}>
+          <Apparait>
             <p className="mb-5 text-[clamp(1.4rem,2.5vw,2.1rem)] font-semibold leading-[1.25]">
               <Trans i18nKey="about.p1">
                 <b className="font-semibold text-brand">{t('about.role')}</b>
@@ -56,9 +49,9 @@ const About = () => {
               </Trans>
             </p>
             <p className="lede">{t('about.p2')}</p>
-          </motion.div>
+          </Apparait>
 
-          <motion.div {...reveal} className="space-y-6">
+          <Apparait className="space-y-6">
             <img
               src={portrait}
               alt="Elonm Luc Akakpo"
@@ -72,7 +65,7 @@ const About = () => {
                 </div>
               ))}
             </dl>
-          </motion.div>
+          </Apparait>
         </div>
       </section>
 

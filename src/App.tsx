@@ -4,14 +4,24 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
-import SkillsPage from './pages/SkillsPage';
-import JourneyPage from './pages/JourneyPage';
-import ContactPage from './pages/ContactPage';
-import ProjectCaseStudy from './pages/ProjectCaseStudy';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
+
+// Pages chargées à la demande, puis en avance dès que le navigateur est libre : le premier affichage reste léger.
+const pages = {
+  About: () => import('./pages/AboutPage'),
+  Skills: () => import('./pages/SkillsPage'),
+  Journey: () => import('./pages/JourneyPage'),
+  Contact: () => import('./pages/ContactPage'),
+  CaseStudy: () => import('./pages/ProjectCaseStudy'),
+};
+const AboutPage = lazy(pages.About);
+const SkillsPage = lazy(pages.Skills);
+const JourneyPage = lazy(pages.Journey);
+const ContactPage = lazy(pages.Contact);
+const ProjectCaseStudy = lazy(pages.CaseStudy);
+window.addEventListener('load', () => setTimeout(() => Object.values(pages).forEach((charger) => charger().catch(() => {})), 2500), { once: true });
 
 // L'admin est chargé à part : les visiteurs ne le téléchargent pas.
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));

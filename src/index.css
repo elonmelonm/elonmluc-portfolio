@@ -114,3 +114,20 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+
+.apparait {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apparait.vu {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apparait {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
