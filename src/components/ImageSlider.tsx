@@ -62,7 +62,7 @@ export default function ImageSlider({ images, title, className = '' }: ImageSlid
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${count}`}
-            className="relative aspect-[16/9] w-full flex-none snap-center"
+            className="relative aspect-[16/9] w-full flex-none snap-center bg-surface"
           >
             <img
               src={src}

@@ -7,6 +7,7 @@ import { useProjects } from '../hooks/useProjects';
 import { getLang } from '../lib/lang';
 import { SITE_URL } from '../lib/seo';
 import ImageSlider from '../components/ImageSlider';
+import { projets } from '../data/projets';
 import type { Project } from '../lib/database.types';
 
 type ChapterKey = 'problem' | 'design' | 'build' | 'result';
@@ -73,6 +74,9 @@ export default function ProjectCaseStudy() {
   const metaDescription = (pitch || description).slice(0, 160);
   const role = pick(project, 'role');
   const cover = project.images[0];
+  // Nom et phrase séparés, et capture recadrée (sans la barre du navigateur) quand le projet a une fiche.
+  const [{ nom, phrase, image }] = projets([project], lang);
+  const images = image && image !== cover ? [image, ...project.images.slice(1)] : project.images;
 
   const facts = [
     role && { label: t('case.role'), value: role },
@@ -101,8 +105,9 @@ export default function ProjectCaseStudy() {
       <header className="mt-6 grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
         <div>
           <span className="label">{project.category}</span>
-          <h1 className="page-title mt-1">{title}</h1>
-          {pitch && <p className="mt-[22px] max-w-[40ch] text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.45] text-muted">{pitch}</p>}
+          <h1 className="page-title mt-1">{nom}</h1>
+          {phrase && <p className="mt-3 text-[clamp(1.2rem,2vw,1.6rem)] font-semibold leading-snug">{phrase}</p>}
+          {pitch && <p className="mt-4 max-w-[46ch] text-[clamp(1.05rem,1.5vw,1.25rem)] leading-normal text-muted">{pitch}</p>}
         </div>
         <dl className="border-t border-rule">
           {facts.map((fact) => (
@@ -128,7 +133,7 @@ export default function ProjectCaseStudy() {
         </dl>
       </header>
 
-      <ImageSlider images={project.images} title={title} className="mt-[clamp(40px,6vw,72px)]" />
+      <ImageSlider images={images} title={title} className="mt-[clamp(40px,6vw,72px)]" />
 
       {chapters.length > 0 ? (
         <div className="mt-[clamp(64px,9vw,120px)] grid gap-x-[clamp(24px,5vw,72px)] lg:grid-cols-[200px_1fr]">
@@ -174,7 +179,7 @@ export default function ProjectCaseStudy() {
           <span>
             <span className="label">{t('case.next')}</span>
             <span className="mt-1 block font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-[1.08] transition-colors group-hover:text-brand">
-              {lang === 'fr' ? next.title_fr : next.title_en}
+              {projets([next], lang)[0].nom}
             </span>
           </span>
           <ArrowRight size={40} className="text-brand transition-transform group-hover:translate-x-1" />
