@@ -7,6 +7,7 @@ import { useProjects } from '../hooks/useProjects';
 import { getLang } from '../lib/lang';
 import { SITE_URL } from '../lib/seo';
 import ImageSlider from '../components/ImageSlider';
+import { projets } from '../data/projets';
 import type { Project } from '../lib/database.types';
 
 type ChapterKey = 'problem' | 'design' | 'build' | 'result';
@@ -49,8 +50,8 @@ export default function ProjectCaseStudy() {
   if (loading) {
     return (
       <div className="py-[clamp(40px,7vw,96px)] space-y-6">
-        <div className="h-16 w-2/3 rounded bg-indigo-soft animate-pulse" />
-        <div className="aspect-[16/8] rounded-md bg-indigo-soft animate-pulse" />
+        <div className="h-16 w-2/3 rounded bg-rule animate-pulse" />
+        <div className="aspect-[16/8] rounded-md bg-rule animate-pulse" />
       </div>
     );
   }
@@ -73,6 +74,9 @@ export default function ProjectCaseStudy() {
   const metaDescription = (pitch || description).slice(0, 160);
   const role = pick(project, 'role');
   const cover = project.images[0];
+  // Nom et phrase séparés, et capture recadrée (sans la barre du navigateur) quand le projet a une fiche.
+  const [{ nom, phrase, image }] = projets([project], lang);
+  const images = image && image !== cover ? [image, ...project.images.slice(1)] : project.images;
 
   const facts = [
     role && { label: t('case.role'), value: role },
@@ -101,8 +105,9 @@ export default function ProjectCaseStudy() {
       <header className="mt-6 grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
         <div>
           <span className="label">{project.category}</span>
-          <h1 className="page-title mt-1">{title}</h1>
-          {pitch && <p className="mt-[22px] max-w-[40ch] text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.45] text-muted">{pitch}</p>}
+          <h1 className="page-title mt-1">{nom}</h1>
+          {phrase && <p className="mt-3 text-[clamp(1.2rem,2vw,1.6rem)] font-semibold leading-snug">{phrase}</p>}
+          {pitch && <p className="mt-4 max-w-[46ch] text-[clamp(1.05rem,1.5vw,1.25rem)] leading-normal text-muted">{pitch}</p>}
         </div>
         <dl className="border-t border-rule">
           {facts.map((fact) => (
@@ -114,12 +119,12 @@ export default function ProjectCaseStudy() {
           {(project.live_link || project.github_link) && (
             <div className="flex flex-wrap justify-end gap-5 border-b border-rule py-3">
               {project.live_link && (
-                <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-indigo rounded focus-ring">
+                <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand rounded focus-ring">
                   {t('case.visit')} <ArrowUpRight size={16} />
                 </a>
               )}
               {project.github_link && (
-                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo rounded focus-ring">
+                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand rounded focus-ring">
                   <Github size={16} /> {t('projects.ui.code')}
                 </a>
               )}
@@ -128,7 +133,7 @@ export default function ProjectCaseStudy() {
         </dl>
       </header>
 
-      <ImageSlider images={project.images} title={title} className="mt-[clamp(40px,6vw,72px)]" />
+      <ImageSlider images={images} title={title} className="mt-[clamp(40px,6vw,72px)]" />
 
       {chapters.length > 0 ? (
         <div className="mt-[clamp(64px,9vw,120px)] grid gap-x-[clamp(24px,5vw,72px)] lg:grid-cols-[200px_1fr]">
@@ -139,7 +144,7 @@ export default function ProjectCaseStudy() {
                 href={`#${key}`}
                 className={`flex gap-2.5 py-1 text-[0.92rem] rounded focus-ring ${active === key ? 'text-ink' : 'text-muted'}`}
               >
-                <span className={`label min-w-5 ${active === key ? 'text-indigo' : ''}`}>{CHAPTERS.indexOf(key) + 1}</span>
+                <span className={`label min-w-5 ${active === key ? 'text-brand' : ''}`}>{CHAPTERS.indexOf(key) + 1}</span>
                 {t(`case.${key}`)}
               </a>
             ))}
@@ -151,10 +156,10 @@ export default function ProjectCaseStudy() {
                 id={key}
                 className={`scroll-mt-24 pb-[clamp(48px,7vw,88px)] ${i > 0 ? 'border-t border-rule pt-[clamp(32px,4vw,48px)]' : ''}`}
               >
-                <span className="label text-indigo">{CHAPTERS.indexOf(key) + 1} · {t(`case.${key}`)}</span>
+                <span className="label text-brand">{CHAPTERS.indexOf(key) + 1} · {t(`case.${key}`)}</span>
                 <div className="mt-4 space-y-3.5">
                   {paragraphs(pick(project, key)).map((para, j) => (
-                    <p key={j} className={j === 0 ? 'max-w-[62ch] font-display text-[clamp(1.3rem,2.2vw,1.7rem)] leading-snug text-ink' : 'max-w-[62ch] text-muted'}>
+                    <p key={j} className={j === 0 ? 'max-w-[52ch] text-[clamp(1.2rem,1.8vw,1.5rem)] font-semibold leading-snug text-ink' : 'max-w-[62ch] text-muted'}>
                       {para}
                     </p>
                   ))}
@@ -169,24 +174,15 @@ export default function ProjectCaseStudy() {
         </p>
       )}
 
-      {project.technologies.length > 0 && (
-        <section className="mb-[clamp(56px,8vw,96px)]">
-          <div className="sec-head"><h2 className="sec-title">{t('case.stack')}</h2></div>
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => <span key={tech} className="tag">{tech}</span>)}
-          </div>
-        </section>
-      )}
-
       {next?.slug && (
         <Link to={`/projects/${next.slug}`} className="group grid grid-cols-[1fr_auto] items-end gap-4 border-t border-ink pt-7 rounded-sm focus-ring">
           <span>
             <span className="label">{t('case.next')}</span>
-            <span className="mt-1 block font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-none tracking-[-0.03em] transition-colors group-hover:text-indigo">
-              {lang === 'fr' ? next.title_fr : next.title_en}
+            <span className="mt-1 block font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-[1.08] transition-colors group-hover:text-brand">
+              {projets([next], lang)[0].nom}
             </span>
           </span>
-          <ArrowRight size={40} className="text-indigo transition-transform group-hover:translate-x-1" />
+          <ArrowRight size={40} className="text-brand transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </article>

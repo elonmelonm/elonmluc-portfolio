@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import Apparait from "./Apparait";
 import { skills } from "../data/skills";
 import SkillCard from "./SkillCard";
 import { useTranslation } from "react-i18next";
@@ -19,13 +19,13 @@ export default function Skills() {
     const title = t('skills.title').split('<0>').map((part, i) => {
         if (!part.includes('</0>')) return part;
         const [accent, rest] = part.split('</0>');
-        return <span key={i}><span className="text-indigo">{accent}</span>{rest}</span>;
+        return <span key={i}><span className="text-brand">{accent}</span>{rest}</span>;
     });
 
     return (
         <section id="skills" className="py-[clamp(40px,7vw,96px)]">
             <div className="mb-[clamp(40px,6vw,80px)] grid items-end gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
-                <h1 className="page-title">{title}<span className="text-indigo">.</span></h1>
+                <h1 className="page-title">{title}<span className="text-brand">.</span></h1>
                 <p className="lede">{t('skills.subtitle')}</p>
             </div>
 
@@ -39,15 +39,9 @@ export default function Skills() {
                             </h2>
                             <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
                                 {list.map((skill, index) => (
-                                    <motion.div
-                                        key={skill.title}
-                                        initial={{ opacity: 0, y: 12 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.06 }}
-                                        viewport={{ once: true, amount: 0.2 }}
-                                    >
+                                    <Apparait key={skill.title} delai={Math.min(index, 5) * 0.06}>
                                         <SkillCard skill={skill} />
-                                    </motion.div>
+                                    </Apparait>
                                 ))}
                             </div>
                         </div>
