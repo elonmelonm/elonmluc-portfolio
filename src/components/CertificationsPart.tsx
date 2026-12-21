@@ -12,7 +12,7 @@ export default function CertificationsPart() {
         return (
             <div className="mx-auto flex max-w-xl flex-col gap-6">
                 {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-24 rounded-lg bg-brand-soft animate-pulse" />
+                    <div key={i} className="h-24 rounded-lg bg-rule animate-pulse" />
                 ))}
             </div>
         );

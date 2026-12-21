@@ -50,8 +50,8 @@ export default function ProjectCaseStudy() {
   if (loading) {
     return (
       <div className="py-[clamp(40px,7vw,96px)] space-y-6">
-        <div className="h-16 w-2/3 rounded bg-brand-soft animate-pulse" />
-        <div className="aspect-[16/8] rounded-md bg-brand-soft animate-pulse" />
+        <div className="h-16 w-2/3 rounded bg-rule animate-pulse" />
+        <div className="aspect-[16/8] rounded-md bg-rule animate-pulse" />
       </div>
     );
   }
