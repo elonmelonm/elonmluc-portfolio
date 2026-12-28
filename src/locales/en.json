@@ -453,7 +453,9 @@
             "about": "About",
             "skills": "Skills",
             "lang": "Passer en français",
-            "services": "Services"
+            "services": "Services",
+            "home": "Home",
+            "tabs": "Quick navigation"
         },
         "hero": {
             "portrait": "Portrait of Elonm Luc Akakpo, facing the camera, in a grey suit and red tie. His first name in giant letters is behind him, and the outline of the letters passes in front.",

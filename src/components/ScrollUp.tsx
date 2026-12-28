@@ -19,7 +19,7 @@ export default function ScrollUp() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       type="button"
       aria-label={t('ui.scroll_top')}
-      className="site nuit fixed bottom-5 right-5 z-50 grid size-12 place-items-center rounded ring-1 ring-white/30 transition-transform hover:-translate-y-0.5 focus-ring"
+      className="site nuit fixed bottom-[calc(var(--tab,0px)+20px)] right-5 z-50 grid size-12 place-items-center rounded ring-1 ring-white/30 transition-transform hover:-translate-y-0.5 focus-ring"
     >
       <ArrowUp size={18} />
     </button>

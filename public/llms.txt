@@ -1,0 +1,33 @@
+# Elonm Luc Akakpo
+
+> Développeur full stack web et mobile basé à Cotonou (Bénin). Je transforme des idées en applications que les gens utilisent vraiment, du premier écran jusqu'au serveur. Je travaille avec des entreprises et des PME, au Bénin et à l'international, en français et en anglais.
+
+Ma méthode compte plus que l'outil : comprendre le besoin, préparer l'architecture, construire un code propre, puis lancer et suivre le produit en ligne.
+
+## Pages principales
+
+- [Accueil](https://lucakakpo.com/): présentation, projets phares, méthode, parcours et contact
+- [Services et tarifs](https://lucakakpo.com/services): les prestations et leurs prix de départ
+- [Tous les projets](https://lucakakpo.com/projects): produits en ligne, hackathons et défis
+- [À propos](https://lucakakpo.com/about): profil et parcours en détail
+- [Contact](https://lucakakpo.com/contact): formulaire de contact
+
+## Services (prix de départ, devis final après échange)
+
+- Site vitrine ou landing page : à partir de 100 000 FCFA (150 €), délai indicatif de 3 à 5 jours
+- Application web ou mobile : à partir de 985 000 FCFA (1 500 €), délai indicatif à partir de 1 à 3 semaines
+- Refonte de site : à partir de 200 000 FCFA (305 €), délai indicatif de 1 à 2 semaines
+- Audit technique ou design : à partir de 75 000 FCFA (115 €), délai indicatif de 3 jours
+- Maintenance mensuelle : à partir de 35 000 FCFA (55 €) par mois
+- Intégration IA ou chatbot : à partir de 250 000 FCFA (380 €)
+
+## Contact
+
+- WhatsApp : https://wa.me/2290157113810
+- E-mail : elonmlucakakpo@gmail.com
+- LinkedIn : https://www.linkedin.com/in/luc-elonm-akakpo
+- GitHub : https://github.com/elonmelonm
+
+## English summary
+
+Elonm Luc Akakpo is a full stack web and mobile developer based in Cotonou, Benin. He builds websites, web and mobile apps, redesigns, audits, maintenance plans and AI or chatbot integrations for companies and SMEs, in French and English. Pricing and services: https://lucakakpo.com/services

@@ -453,7 +453,9 @@
             "about": "À propos",
             "skills": "Compétences",
             "lang": "Switch to English",
-            "services": "Services"
+            "services": "Services",
+            "home": "Accueil",
+            "tabs": "Navigation rapide"
         },
         "hero": {
             "portrait": "Portrait d'Elonm Luc Akakpo, de face, en costume gris et cravate rouge. Son prénom en lettres géantes est derrière lui, et le contour des lettres passe devant.",

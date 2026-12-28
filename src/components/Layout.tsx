@@ -5,6 +5,7 @@ import Footer from './Footer';
 import Header from './Header';
 import ScrollUp from './ScrollUp';
 import Seo from './Seo';
+import TabBar from './TabBar';
 import Terminal from './Terminal';
 import { usePageView } from '../hooks/usePageView';
 import { prefersReducedMotion } from '../lib/motion';
@@ -102,6 +103,7 @@ const Layout = () => {
                 </div>
             )}
             {affichee.chemin !== '/' && <><Footer /><ScrollUp /></>}
+            <TabBar />
             <Terminal />
             <div ref={voile} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[80] -translate-x-[101%] bg-[#c01119]" />
         </>
