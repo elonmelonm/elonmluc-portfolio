@@ -1029,3 +1029,21 @@
     gap: 4px 12px;
   }
 }
+/* Bouton Parlons-en : bouton classique dans la bulle */
+.v2 #bulle .b.plat {
+  width: auto;
+  height: auto;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--rouge);
+  border-radius: 4px;
+  font-size: max(17px, 4.4cqw);
+}
+.v2 #bulle .b.plat:hover {
+  background: #a00c14;
+  transform: translateY(-2px);
+}
+.v2 #bulle .b.plat .ic {
+  width: 1.2em;
+  height: 1.2em;
+}
