@@ -12,6 +12,7 @@ const Footer = () => {
         <span className="text-[0.95rem] text-muted">© {new Date().getFullYear()} Elonm Luc Akakpo</span>
         <div className="flex flex-wrap gap-x-6 text-[0.95rem] font-semibold">
           <Link to="/about" className={lien}>{t('site.nav.about')}</Link>
+          <Link to="/services" className={lien}>{t('site.nav.services')}</Link>
           <Link to="/skills" className={lien}>{t('site.nav.skills')}</Link>
           <Link to="/journey" className={lien}>{t('site.nav.journey')}</Link>
           <Link to="/contact" className={lien}>{t('site.nav.contact')}</Link>

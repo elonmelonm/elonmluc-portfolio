@@ -1,0 +1,31 @@
+/* Barre du bas : seulement sur téléphone et petite tablette */
+.tabbar { display: none; }
+@media (max-width: 820px) {
+  :root { --tab: calc(64px + env(safe-area-inset-bottom, 0px)); --ecran: calc(100svh - var(--tab)); }
+  body { padding-bottom: var(--tab); }
+  .tabbar {
+    position: fixed; z-index: 60; inset: auto 0 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--tab); padding: 0 6px env(safe-area-inset-bottom, 0px);
+    background: #0b0b0cf2; color: #fbfbfa;
+    border-top: 1px solid #fbfbfa1f;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    font: 600 11.5px/1.1 "Instrument Sans", system-ui, sans-serif;
+  }
+  .tabbar a {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    min-height: 64px; color: #fbfbfab3; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .tabbar a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s; }
+  .tabbar a[aria-current] { color: #fbfbfa; }
+  .tabbar a[aria-current] svg { stroke: #f0454c; transform: translateY(-1px); }
+  .tabbar a[aria-current]::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: #c01119; }
+  .tabbar a:active svg { transform: scale(0.9); }
+  .tabbar a:focus-visible { outline: 3px solid #fbfbfa; outline-offset: -4px; border-radius: 8px; }
+  /* le menu du haut ne garde que le nom et la langue */
+  .nav-lien { display: none !important; }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .tabbar svg { transition: none; }
+}

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import face from '../../assets/refonte/face.webp';
 import trou from '../../assets/refonte/trou.webp';
 import ombre from '../../assets/refonte/ombre.webp';
-import { NUAGE_BOUTON, NUAGE_LARGE, NUAGE_MOBILE } from '../../data/nuage';
+import { NUAGE_LARGE, NUAGE_MOBILE } from '../../data/nuage';
 import { useCv } from '../../hooks/useCv';
 import { useProfile } from '../../hooks/useProfile';
 import { getLang } from '../../lib/lang';
@@ -51,8 +51,8 @@ export default function ContactScene() {
         <Nuage trace={NUAGE_MOBILE} className="pt" />
         <div className="dans">
           <p>{t('site.contact.bubble')}</p>
-          <a className="b" href={profile.whatsapp.href} target="_blank" rel="noopener noreferrer">
-            <Nuage trace={NUAGE_BOUTON} /><Icon name="i-whatsapp" /><span>{t('site.contact.talk')}</span>
+          <a className="b plat" href={profile.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            <Icon name="i-whatsapp" /><span>{t('site.contact.talk')}</span>
           </a>
         </div>
       </div>

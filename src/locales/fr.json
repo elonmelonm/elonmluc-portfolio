@@ -452,7 +452,10 @@
             "contact": "Contact",
             "about": "À propos",
             "skills": "Compétences",
-            "lang": "Switch to English"
+            "lang": "Switch to English",
+            "services": "Services",
+            "home": "Accueil",
+            "tabs": "Navigation rapide"
         },
         "hero": {
             "portrait": "Portrait d'Elonm Luc Akakpo, de face, en costume gris et cravate rouge. Son prénom en lettres géantes est derrière lui, et le contour des lettres passe devant.",
@@ -535,6 +538,34 @@
             "challenges": "Défis et pages web",
             "loading": "Chargement des projets…",
             "home": "Retour à l'accueil"
+        },
+        "services": {
+            "title": "Services et tarifs",
+            "intro": "Chaque prix est un point de départ. Le devis final dépend de votre projet, et on le fixe ensemble après un premier échange.",
+            "currency": "Devise des prix",
+            "xof": "FCFA",
+            "eur": "Euros",
+            "steps": {
+                "understand": "Comprendre",
+                "prepare": "Préparer",
+                "build": "Construire",
+                "launch": "Lancer"
+            },
+            "groups": {
+                "creer": "Créer",
+                "ameliorer": "Améliorer",
+                "durer": "Faire durer"
+            },
+            "start": "Idéal pour démarrer",
+            "from": "À partir de",
+            "quote": "Demander un devis",
+            "delay": "Délai indicatif : {{delai}}",
+            "note": "Prix hors frais d'hébergement et de nom de domaine quand ils s'appliquent. Le devis final est fixé ensemble après un premier échange.",
+            "custom": "Votre projet ne rentre dans aucune case ?",
+            "custom_text": "Pas de souci. Racontez-le-moi, même s'il n'est pas encore clair, et je vous dis ce qu'il faut et combien ça coûte.",
+            "message": "Bonjour Elonm, je suis intéressé par : {{nom}}. Voici mon projet :",
+            "message_free": "Bonjour Elonm, j'ai un projet à vous présenter :",
+            "meta": "Services et tarifs de Elonm Luc Akakpo : sites, applications web et mobiles, refonte, audit, maintenance et intégration IA."
         }
     }
 }

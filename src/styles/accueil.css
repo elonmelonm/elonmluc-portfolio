@@ -1,6 +1,6 @@
 .v2 #accueil {
   height: 100vh;
-  height: 100svh;
+  height: var(--ecran, 100svh);
   overflow: hidden;
   color: var(--noir);
   background: radial-gradient(70% 80% at 50% 38%, #f3f4f5, #d9dadd 60%, #c0c2c7);
@@ -665,7 +665,7 @@
 .v2 #contact .in {
   position: relative;
   max-width: none;
-  min-height: 100svh;
+  min-height: var(--ecran, 100svh);
   padding: 88px clamp(20px, 3.4vw, 56px) 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -675,7 +675,7 @@
 .v2 #breche {
   position: relative;
   align-self: end;
-  width: min(56vw, calc((100svh - 84px) * 1.1));
+  width: min(56vw, calc((var(--ecran, 100svh) - 84px) * 1.1));
   aspect-ratio: 1320/1200;
   margin-inline: -5vw;
   margin-bottom: -14px;
@@ -962,7 +962,7 @@
     grid-row: 3;
     justify-self: center;
     align-self: center;
-    width: min(100% + 36px, max(280px, (100svh - 516px) * 1.1));
+    width: min(100% + 36px, max(190px, (var(--ecran, 100svh) - 516px) * 1.1));
     margin: 4px -18px 6px;
   }
   .v2 .pile {
@@ -1028,4 +1028,22 @@
   .v2.anime #onglets {
     gap: 4px 12px;
   }
+}
+/* Bouton Parlons-en : bouton classique dans la bulle */
+.v2 #bulle .b.plat {
+  width: auto;
+  height: auto;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--rouge);
+  border-radius: 4px;
+  font-size: max(17px, 4.4cqw);
+}
+.v2 #bulle .b.plat:hover {
+  background: #a00c14;
+  transform: translateY(-2px);
+}
+.v2 #bulle .b.plat .ic {
+  width: 1.2em;
+  height: 1.2em;
 }

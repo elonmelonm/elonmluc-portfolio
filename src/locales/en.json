@@ -452,7 +452,10 @@
             "contact": "Contact",
             "about": "About",
             "skills": "Skills",
-            "lang": "Passer en français"
+            "lang": "Passer en français",
+            "services": "Services",
+            "home": "Home",
+            "tabs": "Quick navigation"
         },
         "hero": {
             "portrait": "Portrait of Elonm Luc Akakpo, facing the camera, in a grey suit and red tie. His first name in giant letters is behind him, and the outline of the letters passes in front.",
@@ -535,6 +538,34 @@
             "challenges": "Challenges and web pages",
             "loading": "Loading projects…",
             "home": "Back to home"
+        },
+        "services": {
+            "title": "Services and pricing",
+            "intro": "Every price is a starting point. The final quote depends on your project, and we set it together after a first conversation.",
+            "currency": "Price currency",
+            "xof": "FCFA",
+            "eur": "Euros",
+            "steps": {
+                "understand": "Understand",
+                "prepare": "Prepare",
+                "build": "Build",
+                "launch": "Launch"
+            },
+            "groups": {
+                "creer": "Create",
+                "ameliorer": "Improve",
+                "durer": "Maintain"
+            },
+            "start": "Great to start",
+            "from": "Starting at",
+            "quote": "Request a quote",
+            "delay": "Estimated timeline: {{delai}}",
+            "note": "Prices exclude hosting and domain fees where they apply. The final quote is set together after a first conversation.",
+            "custom": "Your project doesn't fit a box?",
+            "custom_text": "No problem. Tell me about it, even if it isn't clear yet, and I'll tell you what it needs and what it costs.",
+            "message": "Hello Elonm, I'm interested in: {{nom}}. Here is my project:",
+            "message_free": "Hello Elonm, I have a project to share:",
+            "meta": "Services and pricing from Elonm Luc Akakpo: websites, web and mobile apps, redesigns, audits, maintenance and AI integration."
         }
     }
 }

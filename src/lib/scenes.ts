@@ -280,7 +280,7 @@ export function monterScenes(racine: HTMLElement, photo: string, intro: { debut?
     if (bande) lame.style.transform = bande;
     menu.classList.toggle('clair', scenes[0].v);
     menu.classList.toggle('sur', y / scenes[0].l > (innerWidth <= 820 ? 0.7 : 0.52));
-    if (k !== actif) { actif = k; scenes.forEach((s, i) => s.e.classList.toggle('on', i === k)); }
+    if (k !== actif) { actif = k; scenes.forEach((s, i) => s.e.classList.toggle('on', i === k)); window.dispatchEvent(new CustomEvent('scene-active', { detail: scenes[k].id })); }
 
     const apropos = scene('apropos'), projets = scene('projets'), methode = scene('methode'), parcours = scene('parcours'), contact = scene('contact');
     if (apropos.v) {
