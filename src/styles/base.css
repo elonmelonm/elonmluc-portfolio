@@ -234,8 +234,31 @@
   font-weight: 600;
   cursor: pointer;
 }
-@media (max-width: 400px) {
+.v2 nav a,
+.v2 nav button {
+  flex: none;
+}
+/* Petit écran : Parcours reste accessible par le défilement de l'accueil et le pied de page */
+@media (max-width: 440px) {
   .v2 nav {
-    gap: 11px;
+    gap: 10px;
+    font-size: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .v2 nav a:first-child {
+    font-size: 17px;
+  }
+  .v2 nav .nav-parcours {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .v2 nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .v2 nav a:first-child {
+    font-size: 16px;
   }
 }

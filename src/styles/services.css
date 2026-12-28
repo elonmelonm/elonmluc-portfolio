@@ -1,0 +1,42 @@
+/* Page Services et tarifs : cartes de prix */
+.v2 #shaut { position: relative; min-height: min(88svh, 780px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: var(--blanc); }
+.v2 #shaut .large { position: relative; z-index: 1; width: 100%; padding-top: 110px; padding-bottom: clamp(40px, 7vh, 80px); }
+.v2 #shaut h1 { font: 400 clamp(64px, min(11vw, 20svh), 168px) / 1 var(--grand); max-width: 8ch; }
+.v2 #shaut p { max-width: 46ch; margin: 20px 0 30px; font-size: clamp(17px, 1.4vw, 20px); color: #fbfbfacc; }
+.v2 .sx { position: absolute; right: clamp(20px, 5vw, 72px); top: 110px; display: flex; flex-direction: column; align-items: flex-end; font: 400 clamp(28px, 4vw, 64px) / 1.05 var(--grand); color: transparent; -webkit-text-stroke: 1px #fbfbfa40; }
+.v2 .sx li:nth-child(3) { -webkit-text-stroke-color: var(--blanc); }
+.v2 #devise { display: inline-flex; gap: 8px; }
+.v2 #devise button { font: 600 16px/1 'Instrument Sans', system-ui, sans-serif; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 2px solid #fbfbfa73; background: none; color: var(--blanc); cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.v2 #devise button:hover { border-color: var(--blanc); }
+.v2 #devise button[aria-pressed='true'] { background: var(--rouge); border-color: var(--rouge); }
+
+.v2 #sgrille .large { padding-top: clamp(56px, 7vw, 96px); }
+.v2 .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); align-items: stretch; }
+.v2 .sv { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.4vw, 34px); border-radius: 14px; background: var(--blanc); box-shadow: 0 0 0 1px #0b0b0c26, 0 30px 60px -44px #0b0b0c66; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s; }
+.v2 .sv:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px #0b0b0c40, 0 40px 70px -40px #0b0b0c80; }
+.v2 .sv.top { background: var(--noir); color: var(--blanc); box-shadow: 0 40px 80px -40px #0b0b0cb3; }
+.v2 .svh { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }
+.v2 .cat { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; opacity: 0.6; }
+.v2 .tag { font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: var(--rouge); color: var(--blanc); }
+.v2 .sv h3 { font: 400 clamp(30px, 2.4vw, 38px) / 1.05 var(--grand); min-height: 2.1em; }
+.v2 .sd { opacity: 0.78; min-height: 4.65em; }
+.v2 .pz { padding: 16px 0 4px; border-top: 1px solid #0b0b0c1f; }
+.v2 .top .pz, .v2 .top .dl { border-color: #fbfbfa2e; }
+.v2 .dp { display: block; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; }
+.v2 .px { display: block; margin-top: 2px; font: 400 clamp(38px, 3.4vw, 52px) / 1.05 var(--grand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v2 .sv .b { width: 100%; margin: 6px 0 8px; }
+.v2 .sv:not(.top) .b { background: var(--noir); }
+.v2 .sv:not(.top) .b:hover { background: #2a2a2d; }
+.v2 .sv ul { display: grid; gap: 11px; flex: 1; align-content: start; }
+.v2 .sv li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+.v2 .ok { flex: none; width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.v2 .top .ok { stroke: var(--rouge-nuit); }
+.v2 .dl { font-size: 14px; opacity: 0.6; padding-top: 14px; border-top: 1px solid #0b0b0c1f; }
+.v2 .note { margin-top: clamp(28px, 4vw, 44px); font-size: 15px; opacity: 0.65; max-width: 70ch; }
+.v2 .sfp { max-width: 40ch; margin-top: 16px; font-size: clamp(17px, 1.4vw, 20px); }
+.anime .sv { opacity: 0; transform: translateY(40px); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s; }
+.anime .sv.vu { opacity: 1; transform: none; }
+.anime .sv.vu:hover { transform: translateY(-6px); }
+@media (max-width: 1100px) { .v2 .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .v2 .sx { display: none; } .v2 #shaut { min-height: 92svh; } }
+@media (max-width: 680px) { .v2 .grille { grid-template-columns: minmax(0, 1fr); } .v2 .sd, .v2 .sv h3 { min-height: 0; } }

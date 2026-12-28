@@ -15,12 +15,14 @@ const pages = {
   Journey: () => import('./pages/JourneyPage'),
   Contact: () => import('./pages/ContactPage'),
   CaseStudy: () => import('./pages/ProjectCaseStudy'),
+  Services: () => import('./pages/ServicesPage'),
 };
 const AboutPage = lazy(pages.About);
 const SkillsPage = lazy(pages.Skills);
 const JourneyPage = lazy(pages.Journey);
 const ContactPage = lazy(pages.Contact);
 const ProjectCaseStudy = lazy(pages.CaseStudy);
+const ServicesPage = lazy(pages.Services);
 window.addEventListener('load', () => setTimeout(() => Object.values(pages).forEach((charger) => charger().catch(() => {})), 2500), { once: true });
 
 // L'admin est chargé à part : les visiteurs ne le téléchargent pas.
@@ -40,6 +42,7 @@ function App() {
               <Route path="about" element={<AboutPage />} />
               <Route path="projects" element={<ProjectsPage />} />
               <Route path="projects/:slug" element={<ProjectCaseStudy />} />
+              <Route path="services" element={<ServicesPage />} />
               <Route path="skills" element={<SkillsPage />} />
               <Route path="journey" element={<JourneyPage />} />
               <Route path="contact" element={<ContactPage />} />

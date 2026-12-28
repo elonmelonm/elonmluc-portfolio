@@ -11,7 +11,7 @@ import { prefersReducedMotion } from '../lib/motion';
 import { demanderSection } from '../lib/navigation';
 
 // Pages dessinées bord à bord, avec leur propre menu.
-const PLEINE_LARGEUR = new Set(['/', '/projects']);
+const PLEINE_LARGEUR = new Set(['/', '/projects', '/services']);
 
 const Layout = () => {
     const location = useLocation();
