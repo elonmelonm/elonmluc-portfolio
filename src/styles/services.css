@@ -40,3 +40,4 @@
 @media (max-width: 1100px) { .v2 .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 820px) { .v2 .sx { display: none; } .v2 #shaut { min-height: 92svh; } }
 @media (max-width: 680px) { .v2 .grille { grid-template-columns: minmax(0, 1fr); } .v2 .sd, .v2 .sv h3 { min-height: 0; } }
+.v2 .grosb { min-height: 56px; padding: 0 28px; font-size: 18px; }

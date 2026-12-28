@@ -5,9 +5,7 @@ import '../styles/base.css';
 import '../styles/projets.css';
 import '../styles/services.css';
 import Icon from '../components/Icon';
-import Nuage from '../components/Nuage';
 import SiteNav from '../components/SiteNav';
-import { NUAGE_BOUTON } from '../data/nuage';
 import { SERVICES, prix, type Devise } from '../data/services';
 import { useProfile } from '../hooks/useProfile';
 import { getLang } from '../lib/lang';
@@ -95,8 +93,8 @@ const ServicesPage = () => {
               <p className="sfp">{t('site.services.custom_text')}</p>
             </div>
             <div className="d">
-              <a className="nb" href={`${profile.whatsapp.href}?text=${encodeURIComponent(t('site.services.message_free'))}`} {...ouvrir}>
-                <Nuage trace={NUAGE_BOUTON} /><Icon name="i-whatsapp" /><span>{t('site.contact.talk')}</span>
+              <a className="b grosb" href={`${profile.whatsapp.href}?text=${encodeURIComponent(t('site.services.message_free'))}`} {...ouvrir}>
+                <Icon name="i-whatsapp" />{t('site.contact.talk')}
               </a>
               <Link id="retour" to="/">{t('site.list.home')}</Link>
             </div>
