@@ -6,8 +6,6 @@ import brunch from '../assets/refonte/brunch.webp';
 import brunchS from '../assets/refonte/brunch-s.webp';
 import macademy from '../assets/refonte/macademy.webp';
 import macademyS from '../assets/refonte/macademy-s.webp';
-import bluepink from '../assets/refonte/bluepink.webp';
-import bluepinkS from '../assets/refonte/bluepink-s.webp';
 import kondo from '../assets/refonte/kondo.webp';
 import kondoS from '../assets/refonte/kondo-s.webp';
 import ghinel from '../assets/refonte/ghinel.webp';
@@ -84,12 +82,6 @@ const FICHES: Record<string, Fiche> = {
     lien: "https://www.m-academy.pro/",
     fr: { phrase: "Une boutique de produits numériques", texte: "Guides et kits pour l'Afrique francophone, en français et en anglais, avec un espace d'administration complet et un tunnel d'achat." },
     en: { phrase: "A store for digital products", texte: "Guides and kits for French-speaking Africa, in French and English, with a complete back office and checkout flow." },
-  },
-  "bluepink-prevention-cancers-sein-prostate-ia": {
-    nom: "BluePink", famille: 'web', image: bluepink, vignette: bluepinkS,
-    lien: "https://bluepink-app.vercel.app",
-    fr: { phrase: "Comprendre les cancers du sein et de la prostate, avant d'avoir peur", texte: "Un assistant IA de prévention qui répond aux questions à partir d'informations vérifiées, avec des parcours courts pour comprendre, repérer un signe ou aider un proche. Conçu et développé seul, de la collecte des données jusqu'à la mise en ligne." },
-    en: { phrase: "Understand breast and prostate cancer, before fear sets in", texte: "An AI prevention assistant that answers questions from verified information, with short guides to understand, spot a sign or support a loved one. Designed and built on my own, from data collection to launch." },
   },
   "kondo-dialoguer-avec-l-histoire-africaine-ia": {
     nom: "Kondo", famille: 'web', image: kondo, vignette: kondoS,
@@ -204,6 +196,7 @@ const FICHES: Record<string, Fiche> = {
 // Projets montrés sur l'accueil, dans cet ordre.
 export const PHARES = [
   'tike229-plateforme-de-billetterie-evenementielle',
+  'bluepink',
   'brunch-ivoire-billetterie-controle-d-acces',
   'm-academy-plateforme-de-produits-digitaux',
   'kodkit',
@@ -214,14 +207,8 @@ const depuisFiche = (slug: string, f: Fiche, lang: Lang): Projet => ({
   phrase: f[lang].phrase, texte: f[lang].texte, lien: f.lien, code: !!f.code,
 });
 
-// Projets ajoutés directement dans le code : ils s'affichent en tête même s'ils ne sont pas encore dans l'admin.
-const AJOUTS = ['bluepink-prevention-cancers-sein-prostate-ia'];
-
-// Pas d'étude de cas pour un ajout tant qu'il n'existe pas dans l'admin : slug à null.
-export function projets(liste: Project[], lang: Lang, avecAjouts = false): Projet[] {
-  const ajouts = !avecAjouts ? [] : AJOUTS.filter((slug) => !liste.some((p) => p.slug === slug))
-    .map((slug) => ({ ...depuisFiche(slug, FICHES[slug], lang), slug: null }));
-  return [...ajouts, ...liste.map((p) => {
+export function projets(liste: Project[], lang: Lang): Projet[] {
+  return liste.map((p) => {
     const fiche = p.slug ? FICHES[p.slug] : undefined;
     if (p.slug && fiche) return depuisFiche(p.slug, fiche, lang);
     // « Nom - Ce que c'est » : le titre de l'admin donne le nom et la phrase.
@@ -232,9 +219,8 @@ export function projets(liste: Project[], lang: Lang, avecAjouts = false): Proje
       phrase: reste.join(' - '), texte: (lang === 'fr' ? p.pitch_fr || p.desc_fr : p.pitch_en || p.desc_en),
       lien: p.live_link ?? p.github_link, code: !p.live_link && !!p.github_link,
     };
-  })];
+  });
 }
 
 // Tous les projets connus, si Supabase ne répond pas.
-export const projetsSecours = (lang: Lang): Projet[] => Object.entries(FICHES)
-  .map(([slug, f]) => ({ ...depuisFiche(slug, f, lang), slug: AJOUTS.includes(slug) ? null : slug }));
+export const projetsSecours = (lang: Lang): Projet[] => Object.entries(FICHES).map(([slug, f]) => depuisFiche(slug, f, lang));

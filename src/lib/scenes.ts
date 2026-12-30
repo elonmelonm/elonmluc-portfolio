@@ -77,6 +77,8 @@ export function monterScenes(racine: HTMLElement, photo: string, intro: { debut?
   const etapes = tous('#etapes > li');
   const articles = tous('#pj > article');
   const onglets = tous('#onglets > button');
+  let ongletVu = -1;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lignes = tous('#lignes button');
   const fiches = tous('#fiches > article');
 
@@ -290,6 +292,10 @@ export function monterScenes(racine: HTMLElement, photo: string, intro: { debut?
     if (projets.v) {
       const n = Math.min(articles.length - 1, Math.floor(projets.a * articles.length));
       articles.forEach((a, i) => { a.classList.toggle('on', i === n); a.classList.toggle('passe', i < n); onglets[i]?.setAttribute('aria-current', String(i === n)); });
+      // Sur téléphone, la ligne d'onglets glisse pour garder l'onglet actif visible.
+      const o = onglets[n], rangee = o?.parentElement;
+      if (n !== ongletVu && o && rangee && rangee.scrollWidth > rangee.clientWidth) rangee.scrollTo({ left: Math.max(0, o.offsetLeft - rangee.offsetLeft - 8), behavior: reduit ? 'auto' : 'smooth' });
+      ongletVu = n;
     }
     if (methode.v) {
       const n = Math.min(etapes.length - 1, Math.floor(methode.a * etapes.length));

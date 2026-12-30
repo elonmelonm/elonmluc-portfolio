@@ -72,7 +72,7 @@ const ProjectsPage = () => {
   const image = useRef<HTMLDivElement>(null);
   const animee = useMemo(() => !prefersReducedMotion(), []);
 
-  const liste = useMemo(() => (error ? projetsSecours(lang) : projets(projects, lang, true)), [projects, error, lang]);
+  const liste = useMemo(() => (error ? projetsSecours(lang) : projets(projects, lang)), [projects, error, lang]);
   const produits = liste.filter((p) => (p.famille === 'web' || p.famille === 'mobile') && (filtre === 'tout' || p.famille === filtre));
   const hackathons = liste.filter((p) => p.famille === 'hackathon' && (filtre === 'tout' || filtre === 'hackathon'));
   const defis = liste.filter((p) => p.famille === 'defi' && (filtre === 'tout' || filtre === 'defi'));
