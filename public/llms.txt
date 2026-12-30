@@ -12,6 +12,10 @@ Ma méthode compte plus que l'outil : comprendre le besoin, préparer l'architec
 - [À propos](https://lucakakpo.com/about): profil et parcours en détail
 - [Contact](https://lucakakpo.com/contact): formulaire de contact
 
+## Un projet en IA
+
+- [BluePink](https://bluepink-app.vercel.app): assistant IA de prévention des cancers du sein et de la prostate, conçu et développé seul, de la collecte des données jusqu'à la mise en ligne
+
 ## Services (prix de départ, devis final après échange)
 
 - Site vitrine ou landing page : à partir de 100 000 FCFA (150 €), délai indicatif de 3 à 5 jours
