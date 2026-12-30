@@ -12,8 +12,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem('theme');
-    // Sombre par défaut : le portrait en caractères est pensé pour la nuit.
-    return (savedTheme as Theme) || 'dark';
+    // Clair par défaut, comme le site ; le mode sombre reste au choix dans l'admin.
+    return (savedTheme as Theme) || 'light';
   });
 
   useEffect(() => {

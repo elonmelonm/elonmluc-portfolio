@@ -1,0 +1,52 @@
+/* Espace admin : même identité que le site public */
+.admin {
+  --rouge: #c01119;
+  --rouge-nuit: #f0454c;
+  --noir: #0b0b0c;
+  --blanc: #fbfbfa;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  color: var(--noir);
+  -webkit-font-smoothing: antialiased;
+}
+.admin.dark, .dark .admin { color: var(--blanc); }
+.admin ::selection { background: var(--rouge); color: #fff; }
+
+/* Titres en Anton, comme sur le site */
+.admin .titre, .admin-contenu h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1; }
+.admin-contenu h2 { font-size: clamp(34px, 4vw, 52px); }
+.admin-contenu h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 28px; line-height: 1.05; }
+
+/* Boutons et cartes : angles du site */
+.admin button.bg-primary, .admin a.bg-primary { border-radius: 4px; transition: background-color .2s, transform .2s; }
+.admin button.bg-primary:hover { background: #a00c14; }
+.admin button.bg-primary:active { transform: translateY(1px); }
+.admin .rounded-3xl, .admin .rounded-2xl { border-radius: 14px; }
+.admin .rounded-xl { border-radius: 10px; }
+.admin input, .admin textarea, .admin select { border-radius: 6px; }
+.admin input:focus-visible, .admin textarea:focus-visible, .admin select:focus-visible { border-color: var(--noir); box-shadow: 0 0 0 3px #c0111926; }
+.dark .admin input:focus-visible, .dark .admin textarea:focus-visible, .dark .admin select:focus-visible { border-color: var(--blanc); }
+.admin :focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+
+/* Cartes de liste : blanches sur fond gris, comme les cartes de tarifs */
+.admin-contenu .bg-white { box-shadow: 0 1px 0 #0b0b0c0d; }
+.admin-contenu .bg-white:hover { border-color: #0b0b0c33; }
+
+/* Barre latérale */
+.admin-cote { background: var(--noir); color: var(--blanc); }
+.admin-cote a, .admin-cote button { color: inherit; }
+.admin-onglet { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 14px; border-radius: 8px; font-weight: 600; font-size: 15px; color: #fbfbfab3 !important; transition: background-color .2s, color .2s; text-align: left; }
+.admin-onglet:hover { background: #fbfbfa14; color: var(--blanc) !important; }
+.admin-onglet[aria-current='page'] { background: #fbfbfa1a; color: var(--blanc) !important; }
+.admin-onglet[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--rouge); }
+.admin-onglet[aria-current='page'] svg { color: var(--rouge-nuit); }
+.admin-logo { font-family: Anton, Impact, sans-serif; font-size: 44px; line-height: .9; color: var(--rouge); }
+
+@media (max-width: 1023px) {
+  .admin-onglets { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .admin-onglets::-webkit-scrollbar { display: none; }
+  .admin-onglet { width: auto; flex: none; min-height: 42px; padding: 0 14px; }
+  .admin-onglet[aria-current='page']::before { left: 14px; right: 14px; top: auto; bottom: 0; width: auto; height: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin * { transition: none !important; }
+}
