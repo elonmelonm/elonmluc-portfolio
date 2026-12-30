@@ -14,12 +14,12 @@ export default {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
-        // Admin (identité d'origine)
-        primary: '#3b82f6',
-        secondary: '#6b7280',
+        // Admin : même identité que le site (rouge, noir, blanc cassé)
+        primary: '#c01119',
+        secondary: '#0b0b0c',
         highlight: '#fef08a',
-        'dark-bg': '#030712',
-        'light-bg': '#ffffff',
+        'dark-bg': '#141416',
+        'light-bg': '#f2f2f0',
         // Site public : tokens pilotés par les variables CSS de index.css
         paper: token('paper'),
         surface: token('surface'),
