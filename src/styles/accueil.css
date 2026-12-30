@@ -1025,8 +1025,22 @@
   min-height: 24px;
 }
 @media (max-width: 820px) {
+  /* une seule ligne d'onglets, qu'on fait glisser du doigt */
   .v2.anime #onglets {
-    gap: 4px 12px;
+    gap: 4px 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(-1 * clamp(20px, 3.4vw, 56px));
+    padding-right: clamp(20px, 3.4vw, 56px);
+    scroll-snap-type: x proximity;
+  }
+  .v2.anime #onglets::-webkit-scrollbar {
+    display: none;
+  }
+  .v2.anime #onglets button {
+    flex: none;
+    scroll-snap-align: start;
   }
 }
 /* Bouton Parlons-en : bouton classique dans la bulle */

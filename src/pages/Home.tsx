@@ -30,7 +30,7 @@ const Home = () => {
   const intro = useRef<{ debut?: number }>({});
   const animee = useMemo(() => !prefersReducedMotion(), []);
 
-  const liste = useMemo(() => (projects.length ? projets(projects, lang, true) : projetsSecours(lang)), [projects, lang]);
+  const liste = useMemo(() => (projects.length ? projets(projects, lang) : projetsSecours(lang)), [projects, lang]);
   const phares = useMemo(() => {
     const choisis = PHARES.flatMap((slug) => liste.find((p) => p.slug === slug) ?? []);
     return choisis.length ? choisis : liste.slice(0, 4);
