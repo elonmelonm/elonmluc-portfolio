@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Icon from '../Icon';
 import Scene from './Scene';
 
 export default function AboutScene({ total }: { total: number }) {
@@ -13,7 +14,7 @@ export default function AboutScene({ total }: { total: number }) {
         <div><dt>{t('site.about.count', { count: total })}</dt><dd>{t('site.about.count_text')}</dd></div>
         <div><dt>{t('site.about.city')}</dt><dd>{t('site.about.city_text')}</dd></div>
       </dl>
-      <p className="suite"><Link to="/about">{t('site.about.more')}</Link></p>
+      <p id="moi"><Link className="b" to="/about">{t('site.about.more')} <Icon name="i-arrow-right" className="ic fl" /></Link></p>
     </Scene>
   );
 }

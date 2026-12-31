@@ -1,7 +1,7 @@
 import { Download, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import portrait from '../assets/elonm-luc-akakpo.webp';
+import portrait from '../assets/refonte/apropos.webp';
 import Apparait from './Apparait';
 import { useCv } from '../hooks/useCv';
 import { getLang } from '../lib/lang';
@@ -54,8 +54,10 @@ const About = () => {
           <Apparait className="space-y-6">
             <img
               src={portrait}
-              alt="Elonm Luc Akakpo"
-              className="block aspect-[4/3] w-full rounded object-cover object-[35%_center]"
+              width={680}
+              height={850}
+              alt={t('about.photo')}
+              className="block aspect-[4/5] h-auto w-full rounded object-cover object-top"
             />
             <dl className="border-t border-rule">
               {facts.map((fact) => (
