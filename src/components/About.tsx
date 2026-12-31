@@ -40,7 +40,9 @@ const About = () => {
           </div>
         </div>
 
-        <div className="grid gap-[clamp(24px,5vw,72px)] md:grid-cols-[7fr_5fr]">
+        {/* Ordinateur : texte puis tableau à gauche, photo à droite sur toute la hauteur.
+            Téléphone : texte, photo, tableau. */}
+        <div className="grid gap-x-[clamp(24px,5vw,72px)] gap-y-8 md:grid-cols-[7fr_5fr] md:grid-rows-[auto_1fr]">
           <Apparait>
             <p className="mb-5 text-[clamp(1.4rem,2.5vw,2.1rem)] font-semibold leading-[1.25]">
               <Trans i18nKey="about.p1">
@@ -51,7 +53,7 @@ const About = () => {
             <p className="lede">{t('about.p2')}</p>
           </Apparait>
 
-          <Apparait className="space-y-6">
+          <Apparait className="md:col-start-2 md:row-span-2 md:row-start-1">
             <img
               src={portrait}
               width={680}
@@ -59,11 +61,14 @@ const About = () => {
               alt={t('about.photo')}
               className="block aspect-[4/5] h-auto w-full rounded object-cover object-top"
             />
-            <dl className="border-t border-rule">
+          </Apparait>
+
+          <Apparait className="md:flex md:flex-col">
+            <dl className="border-t border-rule md:flex md:flex-1 md:flex-col">
               {facts.map((fact) => (
-                <div key={fact.label} className="flex justify-between gap-4 border-b border-rule py-3.5">
-                  <dt className="text-muted">{fact.label}</dt>
-                  <dd className="font-display text-xl font-semibold">{fact.value}</dd>
+                <div key={fact.label} className="flex items-center justify-between gap-4 border-b border-rule py-3.5 md:flex-1">
+                  <dt className="text-muted md:text-lg">{fact.label}</dt>
+                  <dd className="text-right font-display text-xl font-semibold md:text-[clamp(1.4rem,2.2vw,2rem)]">{fact.value}</dd>
                 </div>
               ))}
             </dl>
